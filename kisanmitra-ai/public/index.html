@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="gu" data-lang="gu">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KisanMitra AI — Cotton & Groundnut Market Intelligence</title>
+<meta name="description" content="AI-powered agricultural market assistant for Gujarat farmers. Get mandi prices, find buyers, and make better selling decisions for cotton and groundnut."/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>"/>
+<style>
+/* ═══════════════════════════════════════════════════════
+   KISANMITRA AI — COMPLETE STYLESHEET
+   ═══════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f0f0f;--surface:#1a1a1a;--surface2:#242424;--surface3:#2e2e2e;
+  --border:#333;--border2:#404040;
+  --text:#ececec;--text2:#a0a0a0;--text3:#666;
+  --accent:#22c55e;--accent2:#16a34a;--accent-dim:#052e16;
+  --yellow:#eab308;--yellow-dim:#422006;
+  --blue:#3b82f6;--blue-dim:#1e3a5f;
+  --red:#ef4444;--red-dim:#3f0000;
+  --orange:#f97316;
+  --radius:12px;--radius-sm:8px;--radius-xs:6px;
+  --sidebar-w:260px;--header-h:60px;
+  --font:-apple-system,"Segoe UI",system-ui,sans-serif;
+}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit;font-size:inherit;color:inherit}
+input,textarea,select{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;outline:none}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--text3)}
+
+/* ─── Layout ─────────────────────────────────────────── */
+#app{display:flex;height:100vh;overflow:hidden;position:relative}
+
+/* ─── Sidebar ────────────────────────────────────────── */
+#sidebar{
+  width:var(--sidebar-w);min-width:var(--sidebar-w);
+  background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;height:100vh;
+  transition:transform .25s ease,width .25s ease;z-index:100;
+  overflow:hidden;
+}
+#sidebar.collapsed{width:0;min-width:0;border-right:none}
+.sidebar-logo{
+  display:flex;align-items:center;gap:10px;
+  padding:16px;border-bottom:1px solid var(--border);
+  font-weight:700;font-size:16px;color:var(--accent);
+  flex-shrink:0;
+}
+.sidebar-logo .logo-icon{font-size:26px;flex-shrink:0}
+.sidebar-logo .logo-text{line-height:1.2}
+.sidebar-logo .logo-sub{font-size:10px;color:var(--text3);font-weight:400;text-transform:uppercase;letter-spacing:.5px}
+.sidebar-new-chat{
+  margin:12px;flex-shrink:0;
+}
+.sidebar-new-chat button{
+  width:100%;padding:10px 14px;
+  background:var(--accent);color:#000;font-weight:600;font-size:14px;
+  border-radius:var(--radius-sm);display:flex;align-items:center;gap:8px;
+  transition:background .15s;
+}
+.sidebar-new-chat button:hover{background:var(--accent2)}
+.sidebar-search{
+  margin:0 12px 8px;position:relative;flex-shrink:0;
+}
+.sidebar-search input{
+  width:100%;background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:8px 10px 8px 34px;font-size:13px;color:var(--text);
+}
+.sidebar-search .search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:13px}
+.sidebar-section{
+  flex:1;overflow-y:auto;padding:0 8px;
+}
+.sidebar-group-label{
+  font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.5px;
+  padding:8px 8px 4px;
+}
+.sidebar-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 10px;border-radius:var(--radius-sm);font-size:13.5px;
+  color:var(--text2);cursor:pointer;transition:all .15s;width:100%;text-align:left;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sidebar-item:hover{background:var(--surface2);color:var(--text)}
+.sidebar-item.active{background:var(--surface3);color:var(--text)}
+.sidebar-item .item-icon{font-size:15px;flex-shrink:0;width:18px;text-align:center}
+.sidebar-item .item-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-history-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:7px 10px;border-radius:var(--radius-sm);font-size:13px;
+  color:var(--text2);cursor:pointer;transition:all .15s;width:100%;
+}
+.chat-history-item:hover{background:var(--surface2);color:var(--text)}
+.chat-history-item.active{background:var(--surface3);color:var(--text)}
+.chat-history-item .chat-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.chat-history-item .chat-actions{display:none;gap:4px;flex-shrink:0}
+.chat-history-item:hover .chat-actions{display:flex}
+.chat-action-btn{padding:2px 5px;border-radius:4px;font-size:11px;color:var(--text3)}
+.chat-action-btn:hover{background:var(--surface);color:var(--text)}
+.sidebar-bottom{
+  padding:12px;border-top:1px solid var(--border);flex-shrink:0;
+}
+.farmer-profile-mini{
+  display:flex;align-items:center;gap:10px;
+  padding:10px;border-radius:var(--radius-sm);cursor:pointer;
+  transition:background .15s;
+}
+.farmer-profile-mini:hover{background:var(--surface2)}
+.profile-avatar{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--accent-dim);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;
+}
+.profile-info{flex:1;overflow:hidden}
+.profile-name{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-loc{font-size:11px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lang-select{
+  width:100%;margin-top:8px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:6px 10px;font-size:13px;color:var(--text);
+}
+
+/* ─── Main Content ───────────────────────────────────── */
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+
+/* ─── Header ─────────────────────────────────────────── */
+#header{
+  height:var(--header-h);flex-shrink:0;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+  padding:0 16px;background:var(--surface);
+}
+.header-toggle{
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  border-radius:var(--radius-sm);color:var(--text2);transition:all .15s;flex-shrink:0;
+}
+.header-toggle:hover{background:var(--surface2);color:var(--text)}
+.header-title{flex:1;min-width:0}
+.header-title h1{font-size:16px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-title p{font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.header-crop-select,.header-lang-select{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:6px 10px;font-size:13px;color:var(--text);
+}
+.header-btn{
+  width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+  border-radius:var(--radius-sm);color:var(--text2);font-size:16px;transition:all .15s;
+}
+.header-btn:hover{background:var(--surface2);color:var(--text)}
+.demo-badge{
+  background:var(--yellow-dim);color:var(--yellow);
+  font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;
+  letter-spacing:.3px;border:1px solid var(--yellow);white-space:nowrap;
+}
+
+/* ─── Page Container ─────────────────────────────────── */
+#pages{flex:1;overflow:hidden;position:relative}
+.page{position:absolute;inset:0;overflow-y:auto;display:none}
+.page.active{display:block}
+
+/* ─── Chat Page ──────────────────────────────────────── */
+#page-chat{display:flex;flex-direction:column}
+#page-chat.active{display:flex}
+#chat-messages{
+  flex:1;overflow-y:auto;padding:24px 0;
+  display:flex;flex-direction:column;gap:0;
+}
+.chat-empty{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:40px 20px;text-align:center;
+}
+.welcome-icon{font-size:52px;margin-bottom:16px}
+.welcome-title{font-size:26px;font-weight:700;color:var(--text);margin-bottom:6px}
+.welcome-sub{font-size:15px;color:var(--text2);margin-bottom:32px;max-width:480px}
+.quick-cards{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  max-width:640px;width:100%;
+}
+.quick-card{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px;cursor:pointer;
+  transition:all .15s;text-align:left;
+}
+.quick-card:hover{background:var(--surface3);border-color:var(--accent);transform:translateY(-1px)}
+.quick-card .qc-icon{font-size:20px;margin-bottom:8px}
+.quick-card .qc-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px}
+.quick-card .qc-text{font-size:12px;color:var(--text2);line-height:1.4}
+
+/* ─── Message Bubbles ────────────────────────────────── */
+.msg-row{padding:12px 24px;display:flex;gap:14px;transition:background .1s}
+.msg-row:hover{background:rgba(255,255,255,.02)}
+.msg-row.user-row{justify-content:flex-end}
+.msg-avatar{
+  width:32px;height:32px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;
+  margin-top:2px;
+}
+.ai-avatar{background:var(--accent-dim);color:var(--accent)}
+.user-avatar{background:var(--blue-dim);color:var(--blue)}
+.msg-content{flex:1;min-width:0;max-width:700px}
+.msg-row.user-row .msg-content{max-width:560px}
+.msg-sender{font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text3)}
+.msg-text{
+  font-size:14.5px;line-height:1.75;color:var(--text);word-break:break-word;
+}
+.msg-row.user-row .msg-text{
+  background:var(--blue-dim);border:1px solid var(--blue);
+  border-radius:var(--radius);padding:12px 16px;display:inline-block;
+  font-size:14px;
+}
+.msg-text h3{font-size:15px;font-weight:700;margin:16px 0 8px;color:var(--accent)}
+.msg-text h3:first-child{margin-top:0}
+.msg-text strong{color:var(--text);font-weight:600}
+.msg-text p{margin-bottom:10px}
+.msg-text p:last-child{margin-bottom:0}
+.msg-text ul,.msg-text ol{padding-left:20px;margin-bottom:10px}
+.msg-text li{margin-bottom:4px}
+.msg-text table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+.msg-text th{background:var(--surface2);padding:8px 12px;text-align:left;border:1px solid var(--border);font-weight:600;color:var(--text)}
+.msg-text td{padding:8px 12px;border:1px solid var(--border);color:var(--text2)}
+.msg-text tr:hover td{background:var(--surface2)}
+.msg-text code{background:var(--surface2);padding:2px 6px;border-radius:4px;font-size:13px;font-family:monospace}
+.msg-text blockquote{border-left:3px solid var(--accent);padding-left:12px;color:var(--text2);margin:8px 0}
+.msg-text hr{border:none;border-top:1px solid var(--border);margin:12px 0}
+.msg-actions{display:flex;gap:6px;margin-top:8px;opacity:0;transition:opacity .15s}
+.msg-row:hover .msg-actions{opacity:1}
+.msg-action-btn{
+  padding:4px 8px;border-radius:var(--radius-xs);font-size:12px;
+  color:var(--text3);background:var(--surface2);border:1px solid var(--border);
+  transition:all .15s;
+}
+.msg-action-btn:hover{color:var(--text);background:var(--surface3)}
+.msg-action-btn.liked{color:var(--accent)}
+.msg-action-btn.disliked{color:var(--red)}
+
+/* Typing indicator */
+.typing-indicator{display:flex;gap:5px;align-items:center;padding:4px 0}
+.typing-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--text3);
+  animation:typingPulse 1.2s infinite;
+}
+.typing-dot:nth-child(2){animation-delay:.2s}
+.typing-dot:nth-child(3){animation-delay:.4s}
+@keyframes typingPulse{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+
+/* ─── Chat Input ─────────────────────────────────────── */
+#chat-input-area{
+  flex-shrink:0;padding:16px 24px 20px;
+  background:var(--bg);border-top:1px solid var(--border);
+}
+.input-wrapper{
+  background:var(--surface2);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:12px 14px;
+  transition:border-color .15s;max-width:800px;margin:0 auto;
+}
+.input-wrapper:focus-within{border-color:var(--accent)}
+.input-row{display:flex;align-items:flex-end;gap:10px}
+#chat-textarea{
+  flex:1;resize:none;background:none;color:var(--text);
+  font-size:14.5px;line-height:1.6;max-height:200px;overflow-y:auto;
+  min-height:24px;
+}
+#chat-textarea::placeholder{color:var(--text3)}
+.input-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.input-btn{
+  width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+  border-radius:var(--radius-sm);color:var(--text3);font-size:16px;transition:all .15s;
+}
+.input-btn:hover{background:var(--surface3);color:var(--text)}
+.input-btn.primary{background:var(--accent);color:#000;width:36px;height:36px}
+.input-btn.primary:hover{background:var(--accent2)}
+.input-btn.primary:disabled{background:var(--border);color:var(--text3);cursor:not-allowed}
+.input-btn.recording{background:var(--red);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.input-hint{font-size:11px;color:var(--text3);text-align:center;margin-top:8px}
+
+/* ─── Dashboard Pages ────────────────────────────────── */
+.page-inner{max-width:1100px;margin:0 auto;padding:24px 20px}
+.page-header{margin-bottom:24px}
+.page-header h2{font-size:22px;font-weight:700;color:var(--text)}
+.page-header p{font-size:14px;color:var(--text2);margin-top:4px}
+.demo-banner{
+  background:var(--yellow-dim);border:1px solid var(--yellow);
+  border-radius:var(--radius-sm);padding:10px 16px;margin-bottom:20px;
+  font-size:13px;color:var(--yellow);display:flex;align-items:center;gap:8px;
+}
+.cards-grid{display:grid;gap:16px}
+.cards-grid-2{grid-template-columns:repeat(2,1fr)}
+.cards-grid-3{grid-template-columns:repeat(3,1fr)}
+.cards-grid-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;
+}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-title{font-size:14px;font-weight:600;color:var(--text2)}
+.card-icon{font-size:20px}
+.stat-value{font-size:28px;font-weight:700;color:var(--text);margin:4px 0}
+.stat-change{font-size:13px;display:flex;align-items:center;gap:4px}
+.stat-change.up{color:var(--accent)}
+.stat-change.down{color:var(--red)}
+.stat-change.flat{color:var(--text3)}
+.trend-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 8px;border-radius:4px;font-size:12px;font-weight:600;
+}
+.trend-badge.up{background:var(--accent-dim);color:var(--accent)}
+.trend-badge.down{background:var(--red-dim);color:var(--red)}
+.trend-badge.flat{background:var(--surface2);color:var(--text3)}
+
+/* Price Table */
+.price-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.price-table th{
+  background:var(--surface2);padding:10px 14px;text-align:left;
+  border-bottom:1px solid var(--border);font-weight:600;color:var(--text3);font-size:12px;
+}
+.price-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text)}
+.price-table tr:last-child td{border-bottom:none}
+.price-table tr:hover td{background:var(--surface2)}
+
+/* Chart */
+.chart-container{position:relative;background:var(--surface2);border-radius:var(--radius-sm);padding:16px;overflow:hidden}
+.chart-svg{width:100%;display:block}
+.chart-line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.chart-area{fill:url(#areaGrad);opacity:.4}
+.chart-forecast{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:6,4}
+.chart-axis{stroke:var(--border);stroke-width:1}
+.chart-label{font-size:11px;fill:var(--text3)}
+.chart-value-label{font-size:12px;fill:var(--text);font-weight:600}
+
+/* Buyer Cards */
+.buyer-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px;transition:all .15s;
+}
+.buyer-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.buyer-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
+.buyer-type{font-size:12px;color:var(--text3);font-weight:500;text-transform:uppercase;letter-spacing:.3px}
+.buyer-price{font-size:22px;font-weight:700;color:var(--accent);margin:8px 0}
+.buyer-meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.buyer-tag{
+  background:var(--surface2);border:1px solid var(--border);
+  font-size:12px;color:var(--text2);padding:3px 8px;border-radius:4px;
+  display:flex;align-items:center;gap:4px;
+}
+.buyer-actions{display:flex;gap:8px;margin-top:12px}
+.btn{
+  padding:8px 16px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;
+  transition:all .15s;display:inline-flex;align-items:center;gap:6px;
+}
+.btn-primary{background:var(--accent);color:#000}
+.btn-primary:hover{background:var(--accent2)}
+.btn-outline{background:transparent;color:var(--text2);border:1px solid var(--border)}
+.btn-outline:hover{background:var(--surface2);color:var(--text)}
+.btn-sm{padding:6px 12px;font-size:12px}
+
+/* Filters */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;
+  padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+}
+.filter-select{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:7px 12px;font-size:13px;color:var(--text);
+  flex:1;min-width:120px;
+}
+.filter-input{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:7px 12px;font-size:13px;color:var(--text);
+  flex:2;min-width:140px;
+}
+.filter-input::placeholder{color:var(--text3)}
+
+/* Income Calculator */
+.calc-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.calc-row:last-child{border-bottom:none}
+.calc-label{font-size:14px;color:var(--text2)}
+.calc-value{font-size:14px;font-weight:600;color:var(--text)}
+.calc-value.positive{color:var(--accent)}
+.calc-value.negative{color:var(--red)}
+.calc-total{
+  background:var(--surface2);border-radius:var(--radius-sm);
+  padding:14px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;
+}
+.calc-total .label{font-size:15px;font-weight:700;color:var(--text)}
+.calc-total .value{font-size:24px;font-weight:700;color:var(--accent)}
+.income-input{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:8px 12px;font-size:14px;color:var(--text);
+  width:100%;
+}
+.income-input:focus{border-color:var(--accent)}
+.form-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.form-label{font-size:13px;color:var(--text2);width:140px;flex-shrink:0}
+
+/* Quality Upload */
+.upload-zone{
+  border:2px dashed var(--border);border-radius:var(--radius);
+  padding:40px 20px;text-align:center;cursor:pointer;transition:all .15s;
+}
+.upload-zone:hover,.upload-zone.dragover{border-color:var(--accent);background:var(--accent-dim)}
+.upload-zone input{display:none}
+.upload-icon{font-size:40px;margin-bottom:12px}
+.upload-title{font-size:15px;font-weight:600;margin-bottom:6px}
+.upload-sub{font-size:13px;color:var(--text3)}
+.quality-result{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;margin-top:16px;
+}
+.quality-disclaimer{
+  background:var(--yellow-dim);border:1px solid var(--yellow);
+  border-radius:var(--radius-sm);padding:10px 14px;
+  font-size:12.5px;color:var(--yellow);margin-bottom:12px;
+}
+.quality-meter{margin:8px 0}
+.quality-bar-bg{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.quality-bar-fill{height:100%;border-radius:3px;transition:width .5s ease}
+
+/* Forecast Page */
+.forecast-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;
+}
+.forecast-period{font-size:13px;color:var(--text3);font-weight:500;margin-bottom:4px}
+.forecast-range{font-size:20px;font-weight:700;color:var(--blue)}
+.forecast-trend{font-size:13px;margin-top:4px}
+.confidence-badge{
+  display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.3px;
+}
+.confidence-high{background:var(--accent-dim);color:var(--accent)}
+.confidence-medium{background:var(--yellow-dim);color:var(--yellow)}
+.confidence-low{background:var(--red-dim);color:var(--red)}
+
+/* Sell/Store Page */
+.recommendation-card{
+  border-radius:var(--radius);padding:24px;text-align:center;margin-bottom:20px;
+}
+.recommendation-card.sell{background:linear-gradient(135deg,var(--accent-dim),rgba(22,163,74,.15));border:1.5px solid var(--accent)}
+.recommendation-card.store{background:linear-gradient(135deg,var(--blue-dim),rgba(59,130,246,.15));border:1.5px solid var(--blue)}
+.recommendation-card.partial{background:linear-gradient(135deg,var(--yellow-dim),rgba(234,179,8,.15));border:1.5px solid var(--yellow)}
+.rec-icon{font-size:44px;margin-bottom:10px}
+.rec-title{font-size:24px;font-weight:800;margin-bottom:6px}
+.rec-sub{font-size:14px;color:var(--text2)}
+
+/* Profile Page */
+.profile-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+.profile-avatar-lg{
+  width:60px;height:60px;border-radius:50%;
+  background:var(--accent-dim);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;
+  margin-bottom:12px;
+}
+.profile-field{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.profile-field label{font-size:12px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.profile-field input,.profile-field select{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:9px 12px;font-size:14px;color:var(--text);
+}
+.profile-field input:focus,.profile-field select:focus{border-color:var(--accent)}
+.crop-checkboxes{display:flex;gap:12px;flex-wrap:wrap}
+.crop-check{
+  display:flex;align-items:center;gap:8px;padding:8px 14px;
+  background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);
+  cursor:pointer;font-size:13px;font-weight:600;transition:all .15s;
+}
+.crop-check.checked{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
+
+/* Toast */
+#toast{
+  position:fixed;bottom:20px;right:20px;z-index:9999;
+  background:var(--surface3);color:var(--text);
+  padding:12px 18px;border-radius:var(--radius-sm);border:1px solid var(--border);
+  font-size:13.5px;box-shadow:0 4px 20px rgba(0,0,0,.4);
+  opacity:0;transition:opacity .2s;pointer-events:none;max-width:300px;
+}
+#toast.show{opacity:1}
+
+/* Modal */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;transition:opacity .2s;pointer-events:none;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px;max-width:480px;width:100%;max-height:80vh;overflow-y:auto;
+  transform:scale(.95);transition:transform .2s;
+}
+.modal-overlay.open .modal{transform:scale(1)}
+.modal-title{font-size:17px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.modal-close{margin-left:auto;color:var(--text3);font-size:18px;cursor:pointer}
+.modal-close:hover{color:var(--text)}
+
+/* Mobile Overlay */
+#sidebar-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;
+}
+
+/* ─── Responsive ──────────────────────────────────────── */
+@media(max-width:768px){
+  #sidebar{
+    position:fixed;left:0;top:0;height:100vh;z-index:100;
+    transform:translateX(-100%);
+  }
+  #sidebar.mobile-open{transform:translateX(0)}
+  #sidebar.collapsed{transform:translateX(-100%)}
+  #sidebar-overlay{display:block}
+  .quick-cards{grid-template-columns:repeat(2,1fr)}
+  .cards-grid-2,.cards-grid-3,.cards-grid-4{grid-template-columns:1fr}
+  .msg-row{padding:10px 14px}
+  #chat-input-area{padding:12px 14px 16px}
+  .page-inner{padding:16px 14px}
+  .header-crop-select{display:none}
+  .header-lang-select{display:none}
+}
+@media(max-width:480px){
+  .quick-cards{grid-template-columns:1fr}
+  .welcome-title{font-size:20px}
+  .buyer-actions{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- ═══ SIDEBAR ═══ -->
+  <div id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">🌾</span>
+      <div class="logo-text">
+        KisanMitra AI
+        <div class="logo-sub">Cotton & Groundnut Intelligence</div>
+      </div>
+    </div>
+    <div class="sidebar-new-chat">
+      <button onclick="newChat()">
+        <span>✏️</span> New Chat
+      </button>
+    </div>
+    <div class="sidebar-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search conversations..." id="chat-search" oninput="searchChats(this.value)"/>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-group-label">Navigation</div>
+      <button class="sidebar-item active" id="nav-chat" onclick="showPage('chat')">
+        <span class="item-icon">💬</span><span class="item-label">Chat</span>
+      </button>
+      <button class="sidebar-item" id="nav-dashboard" onclick="showPage('dashboard')">
+        <span class="item-icon">📊</span><span class="item-label">Market Dashboard</span>
+      </button>
+      <button class="sidebar-item" id="nav-buyers" onclick="showPage('buyers')">
+        <span class="item-icon">🤝</span><span class="item-label">Buyers</span>
+      </button>
+      <button class="sidebar-item" id="nav-forecast" onclick="showPage('forecast')">
+        <span class="item-icon">📈</span><span class="item-label">Price Forecast</span>
+      </button>
+      <button class="sidebar-item" id="nav-storage" onclick="showPage('storage')">
+        <span class="item-icon">🏪</span><span class="item-label">Storage Advisor</span>
+      </button>
+      <button class="sidebar-item" id="nav-quality" onclick="showPage('quality')">
+        <span class="item-icon">🔬</span><span class="item-label">Quality Grading</span>
+      </button>
+      <button class="sidebar-item" id="nav-income" onclick="showPage('income')">
+        <span class="item-icon">💰</span><span class="item-label">Income Dashboard</span>
+      </button>
+      <button class="sidebar-item" id="nav-profile" onclick="showPage('profile')">
+        <span class="item-icon">👨‍🌾</span><span class="item-label">Farmer Profile</span>
+      </button>
+      <div class="sidebar-group-label" style="margin-top:12px">Recent Chats</div>
+      <div id="chat-history-list"></div>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="farmer-profile-mini" onclick="showPage('profile')">
+        <div class="profile-avatar" id="sidebar-avatar">R</div>
+        <div class="profile-info">
+          <div class="profile-name" id="sidebar-name">Rameshbhai Patel</div>
+          <div class="profile-loc" id="sidebar-loc">Rajkot, Gujarat</div>
+        </div>
+      </div>
+      <select class="lang-select" id="global-lang" onchange="changeLanguage(this.value)">
+        <option value="gu">🇮🇳 ગુજરાતી (Gujarati)</option>
+        <option value="hi">🇮🇳 हिंदी (Hindi)</option>
+        <option value="en">🇬🇧 English</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Mobile sidebar overlay -->
+  <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+  <!-- ═══ MAIN ═══ -->
+  <div id="main">
+    <!-- Header -->
+    <div id="header">
+      <button class="header-toggle" onclick="toggleSidebar()" title="Toggle Sidebar">☰</button>
+      <div class="header-title">
+        <h1>🌾 KisanMitra AI</h1>
+        <p id="header-subtitle">Your AI Assistant for Better Farming &amp; Better Prices</p>
+      </div>
+      <div class="header-controls">
+        <span class="demo-badge">🔵 DEMO DATA</span>
+        <select class="header-crop-select" id="header-crop" onchange="setActiveCrop(this.value)">
+          <option value="both">🌿 Cotton &amp; Groundnut</option>
+          <option value="cotton">🌸 Cotton</option>
+          <option value="groundnut">🥜 Groundnut</option>
+        </select>
+        <select class="header-lang-select" id="header-lang" onchange="changeLanguage(this.value)">
+          <option value="gu">ગુ</option>
+          <option value="hi">हि</option>
+          <option value="en">EN</option>
+        </select>
+        <button class="header-btn" onclick="showPage('profile')" title="Farmer Profile">👨‍🌾</button>
+        <button class="header-btn" onclick="showSettings()" title="Settings">⚙️</button>
+      </div>
+    </div>
+
+    <!-- Pages -->
+    <div id="pages">
+      <!-- ── Chat Page ── -->
+      <div id="page-chat" class="page active">
+        <div id="chat-messages">
+          <div class="chat-empty" id="chat-empty">
+            <div class="welcome-icon">🌾</div>
+            <div class="welcome-title">Namaste! 👋 નમસ્તે!</div>
+            <div class="welcome-sub">I am <strong>KisanMitra AI</strong> — Your AI assistant for cotton &amp; groundnut market decisions. Ask me anything in Gujarati, Hindi, or English.</div>
+            <div class="quick-cards">
+              <div class="quick-card" onclick="sendQuickPrompt('Show today\'s cotton and groundnut mandi prices in Rajkot')">
+                <div class="qc-icon">💰</div>
+                <div class="qc-title">Check Mandi Prices</div>
+                <div class="qc-text">Show today's cotton and groundnut prices</div>
+              </div>
+              <div class="quick-card" onclick="sendQuickPrompt('Find the best buyers for my cotton near Rajkot. I have 30 quintal.')">
+                <div class="qc-icon">🤝</div>
+                <div class="qc-title">Find Best Buyers</div>
+                <div class="qc-text">Find buyers offering the best price</div>
+              </div>
+              <div class="quick-card" onclick="sendQuickPrompt('Should I sell my cotton now or wait? Current price is ₹7250 per quintal.')">
+                <div class="qc-icon">⏳</div>
+                <div class="qc-title">Sell or Store?</div>
+                <div class="qc-text">Should I sell my crop now or wait?</div>
+              </div>
+              <div class="quick-card" onclick="sendQuickPrompt('What will cotton prices be next week? Give me a price forecast.')">
+                <div class="qc-icon">📈</div>
+                <div class="qc-title">Price Forecast</div>
+                <div class="qc-text">What could the price be next week?</div>
+              </div>
+              <div class="quick-card" onclick="sendQuickPrompt('Help me understand cotton quality grades. What is FAQ grade?')">
+                <div class="qc-icon">🔬</div>
+                <div class="qc-title">Check Crop Quality</div>
+                <div class="qc-text">Understand my crop grade and quality</div>
+              </div>
+              <div class="quick-card" onclick="sendQuickPrompt('I have 25 quintal cotton at ₹7250 per quintal. Calculate my estimated net income after expenses.')">
+                <div class="qc-icon">📊</div>
+                <div class="qc-title">Calculate Income</div>
+                <div class="qc-text">Estimate my income from this crop</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Chat Input -->
+        <div id="chat-input-area">
+          <div class="input-wrapper">
+            <div class="input-row">
+              <textarea id="chat-textarea" rows="1"
+                placeholder="Ask KisanMitra anything about prices, buyers, selling or storage... | ભાવ, ખરીદદારો, વેચાણ વિશે પૂછો..."
+                onkeydown="handleInputKey(event)"
+                oninput="autoResize(this)"></textarea>
+              <div class="input-actions">
+                <button class="input-btn" id="voice-btn" onclick="toggleVoice()" title="Voice Input (Coming Soon)">🎤</button>
+                <label class="input-btn" for="image-upload" title="Upload Crop Image" style="display:flex;align-items:center;justify-content:center;cursor:pointer">📷
+                  <input type="file" id="image-upload" accept="image/jpeg,image/jpg,image/png" style="display:none" onchange="handleImageUpload(event)"/>
+                </label>
+                <button class="input-btn primary" id="send-btn" onclick="sendMessage()" title="Send Message" disabled>➤</button>
+              </div>
+            </div>
+          </div>
+          <div class="input-hint">Enter to send • Shift+Enter for new line • 🎤 Voice coming soon</div>
+        </div>
+      </div>
+
+      <!-- ── Market Dashboard Page ── -->
+      <div id="page-dashboard" class="page">
+        <div class="page-inner">
+          <div class="page-header">
+            <h2>📊 Market Dashboard</h2>
+            <p>Cotton &amp; groundnut mandi prices across Gujarat — Demo Data</p>
+          </div>
+          <div class="demo-banner">⚠️ 🔵 DEMO DATA — These are sample prices for demonstration only. Not live verified mandi prices.</div>
+          <!-- Price Cards -->
+          <div class="cards-grid cards-grid-4" style="margin-bottom:20px" id="price-cards"></div>
+          <!-- Filter Bar -->
+          <div class="filter-bar">
+            <select class="filter-select" id="dash-crop" onchange="loadDashboard()">
+              <option value="all">All Crops</option>
+              <option value="cotton">Cotton (Kapas)</option>
+              <option value="groundnut">Groundnut (Moongphali)</option>
+            </select>
+            <select class="filter-select" id="dash-location" onchange="loadDashboard()">
+              <option value="">All Locations</option>
+              <option>Rajkot</option><option>Ahmedabad</option><option>Junagadh</option>
+              <option>Amreli</option><option>Bhavnagar</option><option>Surendranagar</option>
+              <option>Gondal</option><option>Botad</option><option>Morbi</option>
+            </select>
+          </div>
+          <!-- Price Table -->
+          <div class="cards-grid cards-grid-2">
+            <div class="card">
+              <div class="card-header"><span class="card-title">🌸 Cotton Prices (₹/quintal)</span><span class="demo-badge" style="font-size:10px">DEMO</span></div>
+              <table class="price-table" id="cotton-price-table"></table>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title">🥜 Groundnut Prices (₹/quintal)</span><span class="demo-badge" style="font-size:10px">DEMO</span></div>
+              <table class="price-table" id="groundnut-price-table"></table>
+            </div>
+          </div>
+          <!-- Chart -->
+          <div class="card" style="margin-top:16px">
+            <div class="card-header">
+              <span class="card-title">📈 30-Day Price History — Rajkot (Demo)</span>
+              <select class="filter-select" style="width:auto;padding:4px 8px" id="chart-crop" onchange="renderChart()">
+                <option value="cotton">Cotton</option>
+                <option value="groundnut">Groundnut</option>
+              </select>
+            </div>
+            <div class="chart-container">
+              <svg id="price-chart" class="chart-svg" viewBox="0 0 700 200" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#22c55e" stop-opacity=".6"/>
+                    <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div style="text-align:center;font-size:11px;color:var(--text3);margin-top:6px">🔵 Demo historical data — Not real market data</div>
+          </div>
+          <!-- MSP Info -->
+          <div class="card" style="margin-top:16px">
+            <div class="card-header"><span class="card-title">🏛️ MSP Reference — Kharif 2024-25</span></div>
+            <div class="cards-grid cards-grid-3">
+              <div><div style="font-size:12px;color:var(--text3)">Cotton FAQ</div><div style="font-size:20px;font-weight:700;color:var(--accent)">₹7,121<span style="font-size:12px;color:var(--text3)">/q</span></div></div>
+              <div><div style="font-size:12px;color:var(--text3)">Cotton Long Staple</div><div style="font-size:20px;font-weight:700;color:var(--accent)">₹7,521<span style="font-size:12px;color:var(--text3)">/q</span></div></div>
+              <div><div style="font-size:12px;color:var(--text3)">Groundnut</div><div style="font-size:20px;font-weight:700;color:var(--accent)">₹6,783<span style="font-size:12px;color:var(--text3)">/q</span></div></div>
+            </div>
+            <div style="font-size:11px;color:var(--text3);margin-top:10px">Source: Government of India - CCEA. MSP is the Minimum Support Price floor; actual mandi prices vary.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Buyers Page ── -->
+      <div id="page-buyers" class="page">
+        <div class="page-inner">
+          <div class="page-header"><h2>🤝 Buyer Marketplace</h2><p>Find buyers for your cotton and groundnut — Demo Data</p></div>
+          <div class="demo-banner">⚠️ 🔵 DEMO DATA — Sample buyers for demonstration only. Contact details are not real. Do not use for actual transactions.</div>
+          <div class="filter-bar">
+            <input class="filter-input" type="text" placeholder="🔍 Search buyer name..." id="buyer-search" oninput="loadBuyers()"/>
+            <select class="filter-select" id="buyer-crop" onchange="loadBuyers()">
+              <option value="">All Crops</option>
+              <option value="cotton">Cotton</option>
+              <option value="groundnut">Groundnut</option>
+            </select>
+            <select class="filter-select" id="buyer-type" onchange="loadBuyers()">
+              <option value="">All Types</option>
+              <option>Ginning Mill</option><option>Trader</option><option>Oil Mill</option>
+              <option>Spinning Mill</option><option>Exporter</option><option>Commission Agent</option>
+            </select>
+            <select class="filter-select" id="buyer-sort" onchange="loadBuyers()">
+              <option value="price">Sort: Best Price</option>
+              <option value="distance">Sort: Nearest</option>
+              <option value="rating">Sort: Rating</option>
+              <option value="payment">Sort: Fastest Payment</option>
+            </select>
+          </div>
+          <div id="buyers-grid" class="cards-grid cards-grid-3"></div>
+        </div>
+      </div>
+
+      <!-- ── Forecast Page ── -->
+      <div id="page-forecast" class="page">
+        <div class="page-inner">
+          <div class="page-header"><h2>📈 Price Forecast</h2><p>AI-estimated price outlook for cotton and groundnut — Demo &amp; AI Estimates</p></div>
+          <div class="demo-banner">⚠️ 🟡 AI ESTIMATE — Price forecasts are AI-generated estimates based on demo data. Not guaranteed predictions.</div>
+          <div class="filter-bar">
+            <select class="filter-select" id="forecast-crop" onchange="loadForecast()" style="max-width:200px">
+              <option value="cotton">🌸 Cotton</option>
+              <option value="groundnut">🥜 Groundnut</option>
+            </select>
+          </div>
+          <div id="forecast-content"></div>
+        </div>
+      </div>
+
+      <!-- ── Storage Advisor Page ── -->
+      <div id="page-storage" class="page">
+        <div class="page-inner">
+          <div class="page-header"><h2>🏪 Storage &amp; Sell Advisor</h2><p>AI-powered decision support for selling or storing your crop</p></div>
+          <div class="demo-banner">⚠️ 🟡 AI ESTIMATE — Recommendations are estimates only. Consult local experts for financial decisions.</div>
+          <div class="cards-grid cards-grid-2">
+            <div class="card">
+              <div class="card-header"><span class="card-title">📋 Your Crop Details</span></div>
+              <div class="form-row"><label class="form-label">Crop</label>
+                <select class="income-input" id="stor-crop" onchange="calcStorage()">
+                  <option value="cotton">Cotton (Kapas)</option>
+                  <option value="groundnut">Groundnut</option>
+                </select>
+              </div>
+              <div class="form-row"><label class="form-label">Quantity (quintal)</label>
+                <input class="income-input" type="number" id="stor-qty" value="25" oninput="calcStorage()"/>
+              </div>
+              <div class="form-row"><label class="form-label">Current Price (₹/q)</label>
+                <input class="income-input" type="number" id="stor-price" value="7250" oninput="calcStorage()"/>
+              </div>
+              <div class="form-row"><label class="form-label">Storage Duration</label>
+                <select class="income-input" id="stor-duration" onchange="calcStorage()">
+                  <option value="1">1 Month</option>
+                  <option value="2">2 Months</option>
+                  <option value="3">3 Months</option>
+                </select>
+              </div>
+              <div class="form-row"><label class="form-label">Financial Urgency</label>
+                <select class="income-input" id="stor-urgency" onchange="calcStorage()">
+                  <option value="low">Low — Can wait</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High — Need cash now</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" style="width:100%;margin-top:8px;justify-content:center" onclick="calcStorage()">
+                🧮 Get AI Recommendation
+              </button>
+            </div>
+            <div id="storage-result">
+              <div class="recommendation-card partial">
+                <div class="rec-icon">🔄</div>
+                <div class="rec-title" style="color:var(--yellow)">PARTIAL SELL</div>
+                <div class="rec-sub">Enter your crop details and click to get a personalized recommendation</div>
+              </div>
+              <div class="card" id="storage-details"></div>
+            </div>
+          </div>
+          <!-- Ask AI about storage -->
+          <div class="card" style="margin-top:16px">
+            <div class="card-header"><span class="card-title">💬 Ask AI About Storage Decision</span></div>
+            <p style="font-size:13px;color:var(--text2);margin-bottom:12px">Get a detailed AI analysis by discussing your situation in the chat.</p>
+            <button class="btn btn-outline" onclick="askAboutStorage()">💬 Open Chat with Storage Context</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Quality Grading Page ── -->
+      <div id="page-quality" class="page">
+        <div class="page-inner">
+          <div class="page-header"><h2>🔬 Crop Quality Assistant</h2><p>AI visual quality assessment — preliminary estimate only</p></div>
+          <div class="quality-disclaimer" style="margin-bottom:16px">⚠️ <strong>Important:</strong> This is an AI-based preliminary visual assessment only. Official grading must be performed by an authorized APMC/mandi grader or testing laboratory.</div>
+          <div class="cards-grid cards-grid-2">
+            <div class="card">
+              <div class="card-header"><span class="card-title">📷 Upload Crop Image</span></div>
+              <div style="margin-bottom:14px">
+                <select class="income-input" id="quality-crop">
+                  <option value="cotton">Cotton (Kapas)</option>
+                  <option value="groundnut">Groundnut</option>
+                </select>
+              </div>
+              <label class="upload-zone" for="quality-image-upload" id="upload-zone">
+                <div class="upload-icon">📷</div>
+                <div class="upload-title">Upload Crop Image</div>
+                <div class="upload-sub">JPG, JPEG, PNG supported<br/>Drag &amp; drop or click to browse</div>
+                <input type="file" id="quality-image-upload" accept="image/jpeg,image/jpg,image/png" onchange="handleQualityImage(event)"/>
+              </label>
+              <div id="image-preview" style="margin-top:12px;display:none">
+                <img id="preview-img" style="max-width:100%;border-radius:var(--radius-sm);border:1px solid var(--border)"/>
+                <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:10px" onclick="analyzeQuality()">
+                  🔬 Analyze Quality
+                </button>
+              </div>
+              <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+                <div class="card-title" style="margin-bottom:10px">Or describe your crop:</div>
+                <textarea class="income-input" id="quality-description" rows="3"
+                  placeholder="Describe the color, cleanliness, moisture, appearance of your cotton or groundnut..."
+                  style="resize:vertical;width:100%"></textarea>
+                <button class="btn btn-outline" style="width:100%;justify-content:center;margin-top:8px" onclick="analyzeQualityText()">
+                  🔬 Get Quality Assessment
+                </button>
+              </div>
+            </div>
+            <div id="quality-result-panel">
+              <div class="card">
+                <div class="card-title" style="margin-bottom:12px">Quality Assessment Result</div>
+                <div id="quality-result-content">
+                  <p style="color:var(--text3);font-size:13px">Upload an image or describe your crop to get an AI quality assessment.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Income Dashboard Page ── -->
+      <div id="page-income" class="page">
+        <div class="page-inner">
+          <div class="page-header"><h2>💰 Income Calculator</h2><p>Estimate your net income from crop sales — AI Estimate</p></div>
+          <div class="demo-banner">⚠️ 🟡 AI ESTIMATE — Calculations are estimates. Actual income depends on market conditions at time of sale.</div>
+          <div class="cards-grid cards-grid-2">
+            <div class="card">
+              <div class="card-header"><span class="card-title">📋 Income Calculator</span></div>
+              <div class="form-row"><label class="form-label">Crop</label>
+                <select class="income-input" id="inc-crop" onchange="calcIncome()">
+                  <option value="cotton">Cotton</option><option value="groundnut">Groundnut</option>
+                </select>
+              </div>
+              <div class="form-row"><label class="form-label">Quantity (quintal)</label>
+                <input class="income-input" type="number" id="inc-qty" value="25" oninput="calcIncome()"/>
+              </div>
+              <div class="form-row"><label class="form-label">Price (₹/quintal)</label>
+                <input class="income-input" type="number" id="inc-price" value="7250" oninput="calcIncome()"/>
+              </div>
+              <div class="form-row"><label class="form-label">Transportation (₹)</label>
+                <input class="income-input" type="number" id="inc-transport" value="2000" oninput="calcIncome()"/>
+              </div>
+              <div class="form-row"><label class="form-label">Storage Cost (₹)</label>
+                <input class="income-input" type="number" id="inc-storage" value="0" oninput="calcIncome()"/>
+              </div>
+              <div class="form-row"><label class="form-label">Other Expenses (₹)</label>
+                <input class="income-input" type="number" id="inc-other" value="500" oninput="calcIncome()"/>
+              </div>
+              <div id="income-result" style="margin-top:16px"></div>
+            </div>
+            <div>
+              <div class="card">
+                <div class="card-header"><span class="card-title">📊 Scenario Comparison</span></div>
+                <div id="scenario-comparison"></div>
+              </div>
+              <div class="card" style="margin-top:16px">
+                <div class="card-header"><span class="card-title">💬 Ask AI for Detailed Analysis</span></div>
+                <p style="font-size:13px;color:var(--text2);margin-bottom:12px">Get a detailed income breakdown and selling strategy from KisanMitra AI.</p>
+                <button class="btn btn-outline" onclick="askAboutIncome()">💬 Open Chat with Income Context</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Profile Page ── -->
+      <div id="page-profile" class="page">
+        <div class="page-inner">
+          <div class="page-header"><h2>👨‍🌾 Farmer Profile</h2><p>Your profile helps KisanMitra give better personalized advice</p></div>
+          <div class="cards-grid cards-grid-2">
+            <div>
+              <div class="profile-section">
+                <div class="profile-avatar-lg" id="profile-avatar-lg">R</div>
+                <div class="cards-grid" style="gap:10px">
+                  <div class="profile-field"><label>Farmer Name / ખેડૂત નામ</label>
+                    <input type="text" id="prof-name" value="Rameshbhai Patel" oninput="saveProfile()"/></div>
+                  <div class="cards-grid cards-grid-2" style="gap:10px">
+                    <div class="profile-field"><label>Village / ગામ</label>
+                      <input type="text" id="prof-village" value="Jasdan" oninput="saveProfile()"/></div>
+                    <div class="profile-field"><label>District / જિલ્લો</label>
+                      <input type="text" id="prof-district" value="Rajkot" oninput="saveProfile()"/></div>
+                  </div>
+                  <div class="profile-field"><label>State / રાજ્ય</label>
+                    <input type="text" id="prof-state" value="Gujarat" oninput="saveProfile()"/></div>
+                  <div class="profile-field"><label>Preferred Language / ભાષા</label>
+                    <select id="prof-lang" onchange="saveProfile();changeLanguage(this.value)">
+                      <option value="gu">ગુજરાતી (Gujarati)</option>
+                      <option value="hi">हिंदी (Hindi)</option>
+                      <option value="en">English</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="profile-section">
+                <div class="card-title" style="margin-bottom:12px">🌱 Crop Information</div>
+                <div class="profile-field"><label>Main Crops / મુખ્ય પાક</label>
+                  <div class="crop-checkboxes" style="margin-top:6px">
+                    <div class="crop-check checked" id="crop-check-cotton" onclick="toggleCropCheck('cotton')">🌸 Cotton</div>
+                    <div class="crop-check checked" id="crop-check-groundnut" onclick="toggleCropCheck('groundnut')">🥜 Groundnut</div>
+                  </div>
+                </div>
+                <div class="cards-grid cards-grid-2" style="gap:10px;margin-top:10px">
+                  <div class="profile-field"><label>Cotton Land (acres)</label>
+                    <input type="number" id="prof-cotton-acres" value="5" class="income-input" style="margin-top:4px" oninput="saveProfile()"/></div>
+                  <div class="profile-field"><label>Groundnut Land (acres)</label>
+                    <input type="number" id="prof-gn-acres" value="3" class="income-input" style="margin-top:4px" oninput="saveProfile()"/></div>
+                  <div class="profile-field"><label>Cotton Stock (quintal)</label>
+                    <input type="number" id="prof-cotton-qty" value="35" class="income-input" style="margin-top:4px" oninput="saveProfile()"/></div>
+                  <div class="profile-field"><label>Groundnut Stock (quintal)</label>
+                    <input type="number" id="prof-gn-qty" value="20" class="income-input" style="margin-top:4px" oninput="saveProfile()"/></div>
+                </div>
+                <div class="profile-field" style="margin-top:10px"><label>Market Radius (km)</label>
+                  <input type="number" id="prof-radius" value="50" class="income-input" style="margin-top:4px" oninput="saveProfile()"/></div>
+              </div>
+              <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="saveProfile();showToast('Profile saved! ✅')">
+                💾 Save Profile
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /pages -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- Settings Modal -->
+<div class="modal-overlay" id="settings-modal">
+  <div class="modal">
+    <div class="modal-title">⚙️ Settings <span class="modal-close" onclick="closeSettings()">✕</span></div>
+    <div class="profile-field"><label>API Endpoint (Backend URL)</label>
+      <input type="text" id="settings-api-url" class="income-input" style="margin-top:4px" value="http://localhost:5000"/>
+    </div>
+    <div class="profile-field" style="margin-top:12px"><label>AI Model</label>
+      <input type="text" id="settings-model" class="income-input" style="margin-top:4px" value="llama-3.3-70b-versatile" readonly/>
+      <div style="font-size:11px;color:var(--text3);margin-top:4px">Model is configured server-side via AI_MODEL environment variable</div>
+    </div>
+    <div style="margin-top:16px;padding:12px;background:var(--surface2);border-radius:var(--radius-sm);font-size:12px;color:var(--text2)">
+      🔒 Your GROQ_API_KEY is never stored in the browser. It is only used server-side.
+    </div>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button class="btn btn-primary" onclick="saveSettings()">Save</button>
+      <button class="btn btn-outline" onclick="closeSettings()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   KISANMITRA AI — COMPLETE JAVASCRIPT APPLICATION
+   ═══════════════════════════════════════════════════════════════ */
+
+// ─── State ────────────────────────────────────────────────────
+const STATE = {
+  currentPage: 'chat',
+  currentChatId: null,
+  conversations: {},  // { id: { id, title, messages, createdAt } }
+  isStreaming: false,
+  abortController: null,
+  profile: {
+    name: 'Rameshbhai Patel',
+    village: 'Jasdan',
+    district: 'Rajkot',
+    state: 'Gujarat',
+    lang: 'gu',
+    crops: ['cotton','groundnut'],
+    cottonAcres: 5, gnAcres: 3,
+    cottonQty: 35, gnQty: 20,
+    radius: 50,
+  },
+  settings: { apiUrl: 'http://localhost:5000' },
+  lang: 'gu',
+  activeCrop: 'both',
+  uploadedImageFile: null,
+  uploadedQualityImageFile: null,
+};
+
+// ─── Demo Data (frontend copy) ────────────────────────────────
+const DEMO = {
+  cottonPrices: {
+    'Rajkot':        {price:7250,trend:'rising',change:+120},
+    'Ahmedabad':     {price:7180,trend:'stable',change:+30},
+    'Surat':         {price:7100,trend:'falling',change:-50},
+    'Vadodara':      {price:7200,trend:'stable',change:+20},
+    'Junagadh':      {price:7300,trend:'rising',change:+150},
+    'Bhavnagar':     {price:7160,trend:'stable',change:+10},
+    'Amreli':        {price:7280,trend:'rising',change:+100},
+    'Surendranagar': {price:7220,trend:'stable',change:+45},
+    'Botad':         {price:7270,trend:'rising',change:+110},
+    'Morbi':         {price:7190,trend:'stable',change:+25},
+  },
+  groundnutPrices: {
+    'Rajkot':   {price:6500,trend:'rising',change:+200},
+    'Ahmedabad':{price:6420,trend:'stable',change:+50},
+    'Junagadh': {price:6600,trend:'rising',change:+250},
+    'Amreli':   {price:6550,trend:'rising',change:+180},
+    'Bhavnagar':{price:6480,trend:'stable',change:+30},
+    'Gondal':   {price:6620,trend:'rising',change:+280},
+    'Jetpur':   {price:6540,trend:'stable',change:+90},
+    'Upleta':   {price:6580,trend:'rising',change:+210},
+    'Dhoraji':  {price:6510,trend:'stable',change:+60},
+    'Mangrol':  {price:6490,trend:'falling',change:-40},
+  },
+  buyers: [
+    {id:'B001',name:'Rajkot Agro Industries',type:'Ginning Mill',crop:['cotton'],priceCotton:7400,minQty:20,maxQty:500,location:'Rajkot',distance:18,paymentDays:2,quality:'FAQ or above',rating:4.5,verified:true,notes:'Prefers clean cotton, moisture <8%'},
+    {id:'B002',name:'Saurashtra Cotton Co.',type:'Trader',crop:['cotton'],priceCotton:7250,minQty:10,maxQty:50,location:'Rajkot',distance:8,paymentDays:0,quality:'Any grade',rating:4.0,verified:true,notes:'Same-day payment, accepts lower grades'},
+    {id:'B003',name:'Gujarat Fibers Pvt. Ltd.',type:'Spinning Mill',crop:['cotton'],priceCotton:7500,minQty:100,maxQty:2000,location:'Ahmedabad',distance:65,paymentDays:7,quality:'Premium Shankar-6',rating:4.8,verified:true,notes:'Highest price, needs 100q min, premium quality'},
+    {id:'B004',name:'Gondal Groundnut Processors',type:'Oil Mill',crop:['groundnut'],priceGn:6650,minQty:20,maxQty:300,location:'Gondal',distance:25,paymentDays:3,quality:'Bold or Java variety',rating:4.3,verified:true,notes:'Edible oil extraction, prefers uniform pods'},
+    {id:'B005',name:'Junagadh Groundnut Exports',type:'Exporter',crop:['groundnut'],priceGn:6800,minQty:50,maxQty:1000,location:'Junagadh',distance:95,paymentDays:10,quality:'Export grade, aflatoxin tested',rating:4.6,verified:true,notes:'Export to China/Vietnam — highest price, quality cert needed'},
+    {id:'B006',name:'Local Mandi Broker - Rajkot',type:'Commission Agent',crop:['cotton','groundnut'],priceCotton:7200,priceGn:6490,minQty:1,maxQty:999,location:'Rajkot APMC',distance:5,paymentDays:1,quality:'All grades',rating:3.8,verified:false,notes:'Standard mandi channel — 1.5% commission'},
+    {id:'B007',name:'Amreli Cotton Gin',type:'Ginning Mill',crop:['cotton'],priceCotton:7350,minQty:15,maxQty:200,location:'Amreli',distance:110,paymentDays:3,quality:'FAQ',rating:4.2,verified:true,notes:'Good price, further distance — weigh transport cost'},
+  ],
+  cottonForecast: {
+    '7day':{low:7300,high:7450,trend:'Moderately Positive',confidence:'medium'},
+    '14day':{low:7350,high:7600,trend:'Positive',confidence:'low'},
+    '30day':{low:7200,high:7700,trend:'Uncertain',confidence:'very_low'},
+    factors:[
+      'Post-monsoon harvest pressure expected to ease by mid-season',
+      'Export demand from Bangladesh and Vietnam remains strong',
+      'Gujarat arrivals are 12% lower than last year same period',
+      'MSP support floor at ₹6,620 for FAQ cotton',
+      'Festival season demand may push prices slightly higher',
+    ]
+  },
+  groundnutForecast: {
+    '7day':{low:6550,high:6700,trend:'Positive',confidence:'medium'},
+    '14day':{low:6600,high:6800,trend:'Moderately Positive',confidence:'low'},
+    '30day':{low:6400,high:6900,trend:'Uncertain',confidence:'very_low'},
+    factors:[
+      'Oil mill demand remains steady across Saurashtra region',
+      'Edible oil import prices affecting domestic groundnut oil demand',
+      'Kharif season arrivals expected to increase in 4–6 weeks',
+      'Government procurement at MSP ₹6,377 provides price floor',
+      'Export to China and Southeast Asia showing improvement',
+    ]
+  },
+  generateHistory(basePrice, days=30){
+    const pts=[]; let p=basePrice*0.92;
+    const now=new Date();
+    for(let i=0;i<days;i++){
+      const d=new Date(now); d.setDate(d.getDate()-(days-i));
+      p=p*(1+(Math.random()-0.45)*0.025);
+      pts.push({date:d.toLocaleDateString('en-IN',{month:'short',day:'numeric'}),price:Math.round(p)});
+    }
+    return pts;
+  }
+};
+
+// ─── Init ──────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', ()=>{
+  loadFromStorage();
+  newChat();
+  loadDashboard();
+  loadBuyers();
+  loadForecast();
+  calcIncome();
+  calcStorage();
+  renderSidebarHistory();
+  setupDragDrop();
+});
+
+// ─── Storage Persistence ──────────────────────────────────────
+function loadFromStorage(){
+  try{
+    const saved=localStorage.getItem('kisanmitra_data');
+    if(saved){
+      const d=JSON.parse(saved);
+      if(d.conversations) STATE.conversations=d.conversations;
+      if(d.profile) Object.assign(STATE.profile,d.profile);
+      if(d.settings) Object.assign(STATE.settings,d.settings);
+      if(d.lang) STATE.lang=d.lang;
+    }
+  }catch(e){}
+  applyProfile();
+  applySettings();
+  applyLang(STATE.lang);
+}
+
+function saveToStorage(){
+  try{
+    localStorage.setItem('kisanmitra_data',JSON.stringify({
+      conversations:STATE.conversations,
+      profile:STATE.profile,
+      settings:STATE.settings,
+      lang:STATE.lang,
+    }));
+  }catch(e){}
+}
+
+// ─── Language ─────────────────────────────────────────────────
+const LABELS={
+  gu:{placeholder:'ભાવ, ખરીદદારો, વેચાણ વિશે KisanMitra ને પૂછો... | Ask anything...',welcome:'નમસ્તે! 👋',sub:'હું KisanMitra AI છું — કપાસ અને મગફળીના બજારભાવ, ખરીદદારો અને વેચાણ નિર્ણયો માટે.'},
+  hi:{placeholder:'KisanMitra से कपास और मूंगफली के बारे में कुछ भी पूछें...',welcome:'नमस्ते! 👋',sub:'मैं KisanMitra AI हूं — कपास और मूंगफली के बाजार भाव, खरीदार और बिक्री निर्णयों के लिए।'},
+  en:{placeholder:'Ask KisanMitra anything about prices, buyers, selling or storage...',welcome:'Namaste! 👋',sub:'I am KisanMitra AI — Your AI assistant for cotton & groundnut market decisions.'},
+};
+function changeLanguage(lang){
+  STATE.lang=lang;
+  document.getElementById('global-lang').value=lang;
+  document.getElementById('header-lang').value=lang;
+  document.getElementById('prof-lang').value=lang;
+  applyLang(lang);
+  saveToStorage();
+}
+function applyLang(lang){
+  STATE.lang=lang;
+  const el=document.getElementById('chat-textarea');
+  if(el) el.placeholder=(LABELS[lang]||LABELS.en).placeholder;
+  const wel=document.querySelector('.welcome-title');
+  if(wel) wel.textContent=(LABELS[lang]||LABELS.en).welcome;
+  const wsub=document.querySelector('.welcome-sub');
+  if(wsub) wsub.innerHTML=(LABELS[lang]||LABELS.en).sub+' <strong>KisanMitra AI</strong>';
+}
+
+// ─── Sidebar ──────────────────────────────────────────────────
+let sidebarOpen=true;
+function toggleSidebar(){
+  const sb=document.getElementById('sidebar');
+  const ov=document.getElementById('sidebar-overlay');
+  const isMobile=window.innerWidth<=768;
+  if(isMobile){
+    sb.classList.toggle('mobile-open');
+    ov.style.display=sb.classList.contains('mobile-open')?'block':'none';
+  }else{
+    sidebarOpen=!sidebarOpen;
+    sb.classList.toggle('collapsed',!sidebarOpen);
+  }
+}
+
+// ─── Page Navigation ──────────────────────────────────────────
+function showPage(page){
+  STATE.currentPage=page;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+page);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.sidebar-item[id^=nav-]').forEach(n=>n.classList.remove('active'));
+  const nav=document.getElementById('nav-'+page);
+  if(nav) nav.classList.add('active');
+  // Close mobile sidebar
+  if(window.innerWidth<=768){
+    document.getElementById('sidebar').classList.remove('mobile-open');
+    document.getElementById('sidebar-overlay').style.display='none';
+  }
+}
+
+function setActiveCrop(crop){ STATE.activeCrop=crop; }
+
+// ─── Chat Management ──────────────────────────────────────────
+function newChat(){
+  const id='chat_'+Date.now();
+  STATE.currentChatId=id;
+  STATE.conversations[id]={id,title:'New Conversation',messages:[],createdAt:new Date().toISOString()};
+  document.getElementById('chat-messages').innerHTML=buildWelcomeHTML();
+  document.getElementById('chat-textarea').value='';
+  updateSendBtn();
+  showPage('chat');
+  renderSidebarHistory();
+  saveToStorage();
+}
+
+function buildWelcomeHTML(){
+  return `<div class="chat-empty" id="chat-empty">
+    <div class="welcome-icon">🌾</div>
+    <div class="welcome-title">${(LABELS[STATE.lang]||LABELS.en).welcome}</div>
+    <div class="welcome-sub">I am <strong>KisanMitra AI</strong> — Your AI assistant for cotton &amp; groundnut market decisions. Ask me anything in Gujarati, Hindi, or English.</div>
+    <div class="quick-cards">
+      <div class="quick-card" onclick="sendQuickPrompt('Show today\\'s cotton and groundnut mandi prices in Rajkot')">
+        <div class="qc-icon">💰</div><div class="qc-title">Check Mandi Prices</div>
+        <div class="qc-text">Show today's cotton and groundnut prices</div>
+      </div>
+      <div class="quick-card" onclick="sendQuickPrompt('Find the best buyers for my cotton near Rajkot. I have 30 quintal.')">
+        <div class="qc-icon">🤝</div><div class="qc-title">Find Best Buyers</div>
+        <div class="qc-text">Find buyers offering the best price</div>
+      </div>
+      <div class="quick-card" onclick="sendQuickPrompt('Should I sell my cotton now or wait? Current price is ₹7250 per quintal.')">
+        <div class="qc-icon">⏳</div><div class="qc-title">Sell or Store?</div>
+        <div class="qc-text">Should I sell my crop now or wait?</div>
+      </div>
+      <div class="quick-card" onclick="sendQuickPrompt('What will cotton prices be next week? Give me a price forecast.')">
+        <div class="qc-icon">📈</div><div class="qc-title">Price Forecast</div>
+        <div class="qc-text">What could the price be next week?</div>
+      </div>
+      <div class="quick-card" onclick="sendQuickPrompt('Help me understand cotton quality grades. What is FAQ grade?')">
+        <div class="qc-icon">🔬</div><div class="qc-title">Check Crop Quality</div>
+        <div class="qc-text">Understand my crop grade and quality</div>
+      </div>
+      <div class="quick-card" onclick="sendQuickPrompt('I have 25 quintal cotton at ₹7250 per quintal. Calculate my estimated net income.')">
+        <div class="qc-icon">📊</div><div class="qc-title">Calculate Income</div>
+        <div class="qc-text">Estimate my income from this crop</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function loadChat(id){
+  const conv=STATE.conversations[id];
+  if(!conv) return;
+  STATE.currentChatId=id;
+  const container=document.getElementById('chat-messages');
+  if(conv.messages.length===0){
+    container.innerHTML=buildWelcomeHTML();
+  }else{
+    container.innerHTML='';
+    conv.messages.forEach(m=>appendMessageToDOM(m.role,m.content,false));
+  }
+  renderSidebarHistory();
+  showPage('chat');
+  scrollToBottom();
+}
+
+function deleteChat(id,e){
+  e&&e.stopPropagation();
+  delete STATE.conversations[id];
+  if(STATE.currentChatId===id) newChat();
+  else renderSidebarHistory();
+  saveToStorage();
+}
+
+function renameChat(id,e){
+  e&&e.stopPropagation();
+  const newTitle=prompt('Rename conversation:',STATE.conversations[id]?.title||'');
+  if(newTitle&&STATE.conversations[id]){
+    STATE.conversations[id].title=newTitle;
+    renderSidebarHistory();
+    saveToStorage();
+  }
+}
+
+function searchChats(query){
+  renderSidebarHistory(query.toLowerCase());
+}
+
+function renderSidebarHistory(filter=''){
+  const el=document.getElementById('chat-history-list');
+  if(!el) return;
+  const chats=Object.values(STATE.conversations)
+    .sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt))
+    .filter(c=>!filter||c.title.toLowerCase().includes(filter));
+  if(chats.length===0){
+    el.innerHTML='<div style="font-size:12px;color:var(--text3);padding:8px 10px">No conversations yet</div>';
+    return;
+  }
+  el.innerHTML=chats.map(c=>`
+    <div class="chat-history-item${c.id===STATE.currentChatId?' active':''}" onclick="loadChat('${c.id}')">
+      <span class="chat-title">💬 ${escHtml(c.title)}</span>
+      <span class="chat-actions">
+        <button class="chat-action-btn" onclick="renameChat('${c.id}',event)" title="Rename">✏️</button>
+        <button class="chat-action-btn" onclick="deleteChat('${c.id}',event)" title="Delete">🗑</button>
+      </span>
+    </div>`).join('');
+}
+
+// ─── Sending Messages ─────────────────────────────────────────
+function handleInputKey(e){
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}
+}
+function autoResize(el){
+  el.style.height='auto';
+  el.style.height=Math.min(el.scrollHeight,200)+'px';
+  updateSendBtn();
+}
+function updateSendBtn(){
+  const val=document.getElementById('chat-textarea').value.trim();
+  document.getElementById('send-btn').disabled=!val&&!STATE.uploadedImageFile;
+}
+
+function sendQuickPrompt(text){
+  const ta=document.getElementById('chat-textarea');
+  ta.value=text;
+  autoResize(ta);
+  sendMessage();
+}
+
+async function sendMessage(){
+  if(STATE.isStreaming) return;
+  const ta=document.getElementById('chat-textarea');
+  const text=ta.value.trim();
+  if(!text&&!STATE.uploadedImageFile) return;
+
+  const empty=document.getElementById('chat-empty');
+  if(empty) empty.remove();
+
+  const conv=STATE.conversations[STATE.currentChatId];
+  if(!conv) return;
+
+  // User message
+  const userContent=STATE.uploadedImageFile
+    ? `[Image uploaded: ${STATE.uploadedImageFile.name}]\n${text||'Please analyze this crop image.'}`
+    : text;
+  conv.messages.push({role:'user',content:userContent});
+  appendMessageToDOM('user',userContent);
+  ta.value='';
+  ta.style.height='auto';
+  updateSendBtn();
+
+  // Auto-title conversation
+  if(conv.messages.length===1){
+    conv.title=truncate(text||'Image Analysis',40);
+    renderSidebarHistory();
+  }
+
+  // Show typing
+  const typingId=showTyping();
+  STATE.isStreaming=true;
+  updateStreamingUI(true);
+
+  try{
+    const apiUrl=STATE.settings.apiUrl;
+    const msgs=conv.messages.slice(0,-1).concat({role:'user',content:userContent});
+    // Include profile context
+    const sysContext=buildProfileContext();
+    const fullMsgs=sysContext?[{role:'user',content:sysContext+'Now answer: '+userContent}]:msgs;
+
+    STATE.abortController=new AbortController();
+    const resp=await fetch(`${apiUrl}/api/chat`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages:msgs,stream:true,profile:STATE.profile}),
+      signal:STATE.abortController.signal,
+    });
+
+    if(!resp.ok) throw new Error(`API error ${resp.status}`);
+
+    removeTyping(typingId);
+    const aiMsgId=appendMessageToDOM('ai','',true);
+    let fullContent='';
+
+    const reader=resp.body.getReader();
+    const decoder=new TextDecoder();
+    let buffer='';
+
+    while(true){
+      const {done,value}=await reader.read();
+      if(done) break;
+      buffer+=decoder.decode(value,{stream:true});
+      const lines=buffer.split('\n');
+      buffer=lines.pop()||'';
+      for(const line of lines){
+        if(!line.startsWith('data: ')) continue;
+        const data=line.slice(6);
+        if(data==='[DONE]') break;
+        try{
+          const parsed=JSON.parse(data);
+          if(parsed.content){
+            fullContent+=parsed.content;
+            updateStreamingMessage(aiMsgId,fullContent);
+          }
+          if(parsed.error) throw new Error(parsed.error);
+        }catch(pe){}
+      }
+    }
+
+    // Finalize
+    if(fullContent){
+      conv.messages.push({role:'assistant',content:fullContent});
+      finalizeMessage(aiMsgId,fullContent);
+    }
+    STATE.uploadedImageFile=null;
+
+  }catch(err){
+    removeTyping(typingId);
+    if(err.name!=='AbortError'){
+      const errMsg=err.message?.includes('fetch')||err.message?.includes('Failed')
+        ? '⚠️ **Connection Error**\n\nI\'m having trouble connecting to the AI service right now.\n\nPlease make sure the server is running:\n```\ncd kisanmitra-ai/server\npython app.py\n```\n\nOr try again in a moment.'
+        : `⚠️ **Error:** ${err.message||'AI service error. Please try again.'}`;
+      appendMessageToDOM('ai',errMsg);
+      conv.messages.push({role:'assistant',content:errMsg});
+    }
+  }finally{
+    STATE.isStreaming=false;
+    STATE.abortController=null;
+    updateStreamingUI(false);
+    saveToStorage();
+    scrollToBottom();
+  }
+}
+
+function buildProfileContext(){
+  const p=STATE.profile;
+  if(!p.name) return '';
+  return `[Farmer Profile: Name=${p.name}, Location=${p.village}, ${p.district}, ${p.state}, Crops=${p.crops.join('&')}, Cotton stock=${p.cottonQty}q, Groundnut stock=${p.gnQty}q, Preferred language=${p.lang}]\n`;
+}
+
+function stopGeneration(){
+  if(STATE.abortController) STATE.abortController.abort();
+}
+
+function updateStreamingUI(streaming){
+  const btn=document.getElementById('send-btn');
+  if(streaming){
+    btn.innerHTML='⏹';
+    btn.onclick=stopGeneration;
+    btn.disabled=false;
+  }else{
+    btn.innerHTML='➤';
+    btn.onclick=sendMessage;
+    updateSendBtn();
+  }
+}
+
+// ─── DOM Message Builders ─────────────────────────────────────
+let msgCounter=0;
+function appendMessageToDOM(role,content,streaming=false){
+  const id='msg_'+(++msgCounter);
+  const container=document.getElementById('chat-messages');
+  const isAI=role==='ai'||role==='assistant';
+  const div=document.createElement('div');
+  div.className='msg-row'+(isAI?'':' user-row');
+  div.id=id;
+  const avatarHtml=isAI
+    ? `<div class="msg-avatar ai-avatar">🌾</div>`
+    : `<div class="msg-avatar user-avatar">${STATE.profile.name?.charAt(0)||'U'}</div>`;
+  const senderHtml=isAI
+    ? `<div class="msg-sender">KisanMitra AI</div>`
+    : `<div class="msg-sender">${escHtml(STATE.profile.name||'You')}</div>`;
+  const contentHtml=isAI
+    ? `<div class="msg-text" id="${id}_text">${streaming?''  :renderMarkdown(content)}</div>`
+    : `<div class="msg-text">${escHtml(content)}</div>`;
+  const actionsHtml=isAI?`
+    <div class="msg-actions">
+      <button class="msg-action-btn" onclick="copyMsg('${id}')" title="Copy">📋 Copy</button>
+      <button class="msg-action-btn" id="${id}_like" onclick="likeMsg('${id}',true)" title="Good response">👍</button>
+      <button class="msg-action-btn" id="${id}_dislike" onclick="likeMsg('${id}',false)" title="Poor response">👎</button>
+      <button class="msg-action-btn" onclick="regenerateMsg()" title="Regenerate">🔄 Regenerate</button>
+    </div>`:'';
+  if(isAI){
+    div.innerHTML=`${avatarHtml}<div class="msg-content">${senderHtml}${contentHtml}${actionsHtml}</div>`;
+  }else{
+    div.innerHTML=`<div class="msg-content">${senderHtml}${contentHtml}</div>${avatarHtml}`;
+  }
+  container.appendChild(div);
+  scrollToBottom();
+  return id;
+}
+
+function showTyping(){
+  const id='typing_'+Date.now();
+  const container=document.getElementById('chat-messages');
+  const div=document.createElement('div');
+  div.className='msg-row';div.id=id;
+  div.innerHTML=`<div class="msg-avatar ai-avatar">🌾</div>
+    <div class="msg-content">
+      <div class="msg-sender">KisanMitra AI</div>
+      <div class="typing-indicator">
+        <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
+      </div>
+    </div>`;
+  container.appendChild(div);
+  scrollToBottom();
+  return id;
+}
+
+function removeTyping(id){
+  const el=document.getElementById(id);
+  if(el) el.remove();
+}
+
+function updateStreamingMessage(msgId,content){
+  const el=document.getElementById(msgId+'_text');
+  if(el) el.innerHTML=renderMarkdown(content)+'<span style="display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:2px;animation:typingPulse .6s infinite;vertical-align:text-bottom"></span>';
+  scrollToBottom();
+}
+
+function finalizeMessage(msgId,content){
+  const el=document.getElementById(msgId+'_text');
+  if(el) el.innerHTML=renderMarkdown(content);
+}
+
+function copyMsg(msgId){
+  const el=document.getElementById(msgId+'_text');
+  if(el){
+    navigator.clipboard.writeText(el.innerText||el.textContent).then(()=>showToast('Copied to clipboard! 📋'));
+  }
+}
+function likeMsg(msgId,positive){
+  const btn=document.getElementById(positive?msgId+'_like':msgId+'_dislike');
+  if(btn) btn.classList.toggle(positive?'liked':'disliked');
+  showToast(positive?'Thank you for the feedback! 👍':'Feedback noted — we\'ll improve! 👎');
+}
+function regenerateMsg(){
+  if(STATE.isStreaming) return;
+  const conv=STATE.conversations[STATE.currentChatId];
+  if(!conv||conv.messages.length<2) return;
+  // Remove last AI message
+  if(conv.messages[conv.messages.length-1].role==='assistant'){
+    conv.messages.pop();
+    // Remove last DOM message
+    const rows=[...document.querySelectorAll('.msg-row')];
+    const last=rows[rows.length-1];
+    if(last&&!last.querySelector('.user-avatar')) last.remove();
+  }
+  sendMessage_internal(conv.messages[conv.messages.length-1].content);
+}
+
+async function sendMessage_internal(text){
+  // Re-send same user message
+  const ta=document.getElementById('chat-textarea');
+  ta.value=text;
+  sendMessage();
+}
+
+function scrollToBottom(){
+  const c=document.getElementById('chat-messages');
+  if(c) c.scrollTop=c.scrollHeight;
+}
+
+// ─── Markdown Renderer (Simple) ──────────────────────────────
+function renderMarkdown(text){
+  if(!text) return '';
+  let h=escHtml(text);
+  // Headings
+  h=h.replace(/^### (.+)$/gm,'<h3>$1</h3>');
+  h=h.replace(/^## (.+)$/gm,'<h3>$1</h3>');
+  h=h.replace(/^# (.+)$/gm,'<h3>$1</h3>');
+  // Bold + italic
+  h=h.replace(/\*\*\*(.+?)\*\*\*/g,'<strong><em>$1</em></strong>');
+  h=h.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  h=h.replace(/\*(.+?)\*/g,'<em>$1</em>');
+  // Code inline
+  h=h.replace(/`([^`]+)`/g,'<code>$1</code>');
+  // HR
+  h=h.replace(/^---+$/gm,'<hr/>');
+  // Tables
+  h=renderTables(h);
+  // Lists
+  h=h.replace(/^(\s*[-*•]\s.+)(\n(?:\s*[-*•]\s.+))*/gm,(match)=>{
+    const items=match.split('\n').filter(l=>l.trim()).map(l=>'<li>'+l.replace(/^\s*[-*•]\s/,'')+' </li>').join('');
+    return '<ul>'+items+'</ul>';
+  });
+  h=h.replace(/^(\s*\d+\.\s.+)(\n(?:\s*\d+\.\s.+))*/gm,(match)=>{
+    const items=match.split('\n').filter(l=>l.trim()).map(l=>'<li>'+l.replace(/^\s*\d+\.\s/,'')+' </li>').join('');
+    return '<ol>'+items+'</ol>';
+  });
+  // Blockquote
+  h=h.replace(/^&gt;\s(.+)$/gm,'<blockquote>$1</blockquote>');
+  // Paragraphs (double newline = new paragraph)
+  h=h.replace(/\n\n+/g,'</p><p>');
+  h=h.replace(/\n/g,'<br/>');
+  return '<p>'+h+'</p>';
+}
+
+function renderTables(text){
+  return text.replace(/(\|.+\|\n)+/g,(match)=>{
+    const rows=match.trim().split('\n').filter(r=>r.trim());
+    if(rows.length<2) return match;
+    const headers=rows[0].split('|').filter((_,i,a)=>i>0&&i<a.length-1).map(h=>`<th>${h.trim()}</th>`).join('');
+    const bodyRows=rows.slice(2).map(r=>{
+      const cells=r.split('|').filter((_,i,a)=>i>0&&i<a.length-1).map(c=>`<td>${c.trim()}</td>`).join('');
+      return `<tr>${cells}</tr>`;
+    }).join('');
+    return `<table><thead><tr>${headers}</tr></thead><tbody>${bodyRows}</tbody></table>`;
+  });
+}
+
+function escHtml(text){
+  return String(text)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+}
+function truncate(str,len){return str.length>len?str.slice(0,len)+'…':str;}
+
+// ─── Voice Input ──────────────────────────────────────────────
+function toggleVoice(){
+  // Check for browser speech recognition support
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){
+    showToast('Voice input coming soon! 🎤 (Requires Chrome/Edge browser)');
+    return;
+  }
+  const btn=document.getElementById('voice-btn');
+  if(btn.classList.contains('recording')){
+    btn.classList.remove('recording');
+    if(window._recognition) window._recognition.stop();
+    return;
+  }
+  const recognition=new SpeechRecognition();
+  window._recognition=recognition;
+  recognition.lang='gu-IN'; // Gujarati
+  recognition.interimResults=true;
+  recognition.maxAlternatives=1;
+  recognition.onstart=()=>{ btn.classList.add('recording'); showToast('🎤 Listening...'); };
+  recognition.onresult=(e)=>{
+    const transcript=e.results[e.results.length-1][0].transcript;
+    const ta=document.getElementById('chat-textarea');
+    ta.value=transcript;
+    autoResize(ta);
+  };
+  recognition.onend=()=>{ btn.classList.remove('recording'); };
+  recognition.onerror=()=>{ btn.classList.remove('recording'); showToast('Voice not available. Try Chrome.'); };
+  recognition.start();
+}
+
+// ─── Image Upload ─────────────────────────────────────────────
+function handleImageUpload(e){
+  const file=e.target.files[0];
+  if(!file) return;
+  STATE.uploadedImageFile=file;
+  const ta=document.getElementById('chat-textarea');
+  if(!ta.value) ta.value=`Please analyze my crop image: ${file.name}`;
+  autoResize(ta);
+  updateSendBtn();
+  showToast(`Image attached: ${file.name} 📷`);
+}
+
+function setupDragDrop(){
+  const area=document.getElementById('chat-input-area');
+  if(!area) return;
+  area.addEventListener('dragover',(e)=>{e.preventDefault();});
+  area.addEventListener('drop',(e)=>{
+    e.preventDefault();
+    const files=e.dataTransfer.files;
+    if(files.length&&files[0].type.startsWith('image/')){
+      STATE.uploadedImageFile=files[0];
+      const ta=document.getElementById('chat-textarea');
+      if(!ta.value) ta.value=`Please analyze my crop image: ${files[0].name}`;
+      autoResize(ta);
+      updateSendBtn();
+      showToast(`Image attached: ${files[0].name} 📷`);
+    }
+  });
+}
+
+// ─── Dashboard Page ───────────────────────────────────────────
+function loadDashboard(){
+  renderPriceCards();
+  renderPriceTables();
+  renderChart();
+}
+
+function trendArrow(t){ return t==='rising'?'↗':t==='falling'?'↘':'→'; }
+function trendClass(t){ return t==='rising'?'up':t==='falling'?'down':'flat'; }
+
+function renderPriceCards(){
+  const cards=document.getElementById('price-cards');
+  if(!cards) return;
+  const cottonRajkot=DEMO.cottonPrices['Rajkot'];
+  const gnRajkot=DEMO.groundnutPrices['Rajkot'];
+  const cottonAvg=Math.round(Object.values(DEMO.cottonPrices).reduce((s,d)=>s+d.price,0)/Object.keys(DEMO.cottonPrices).length);
+  const gnAvg=Math.round(Object.values(DEMO.groundnutPrices).reduce((s,d)=>s+d.price,0)/Object.keys(DEMO.groundnutPrices).length);
+  cards.innerHTML=`
+    <div class="card"><div class="card-header"><span class="card-title">🌸 Cotton — Rajkot</span><span class="card-icon">💰</span></div>
+      <div class="stat-value">₹${cottonRajkot.price.toLocaleString()}<span style="font-size:14px;color:var(--text3)">/q</span></div>
+      <div class="stat-change ${trendClass(cottonRajkot.trend)}">${trendArrow(cottonRajkot.trend)} ${cottonRajkot.change>0?'+':''}₹${cottonRajkot.change} this week</div>
+    </div>
+    <div class="card"><div class="card-header"><span class="card-title">🥜 Groundnut — Rajkot</span><span class="card-icon">💰</span></div>
+      <div class="stat-value">₹${gnRajkot.price.toLocaleString()}<span style="font-size:14px;color:var(--text3)">/q</span></div>
+      <div class="stat-change ${trendClass(gnRajkot.trend)}">${trendArrow(gnRajkot.trend)} ${gnRajkot.change>0?'+':''}₹${gnRajkot.change} this week</div>
+    </div>
+    <div class="card"><div class="card-header"><span class="card-title">🌸 Cotton Avg Gujarat</span><span class="card-icon">📊</span></div>
+      <div class="stat-value">₹${cottonAvg.toLocaleString()}<span style="font-size:14px;color:var(--text3)">/q</span></div>
+      <div class="stat-change up">↗ 10-location average</div>
+    </div>
+    <div class="card"><div class="card-header"><span class="card-title">🥜 Groundnut Avg Gujarat</span><span class="card-icon">📊</span></div>
+      <div class="stat-value">₹${gnAvg.toLocaleString()}<span style="font-size:14px;color:var(--text3)">/q</span></div>
+      <div class="stat-change up">↗ 10-location average</div>
+    </div>`;
+}
+
+function renderPriceTables(){
+  const ct=document.getElementById('cotton-price-table');
+  const gnt=document.getElementById('groundnut-price-table');
+  if(ct){
+    ct.innerHTML='<thead><tr><th>Location</th><th>Price (₹/q)</th><th>Trend</th><th>Change</th></tr></thead><tbody>'+
+      Object.entries(DEMO.cottonPrices).map(([loc,d])=>`
+        <tr><td>${loc}</td><td><strong>₹${d.price.toLocaleString()}</strong></td>
+        <td><span class="trend-badge ${trendClass(d.trend)}">${trendArrow(d.trend)} ${d.trend}</span></td>
+        <td class="${trendClass(d.trend)}">${d.change>0?'+':''}₹${d.change}</td></tr>`).join('')+'</tbody>';
+  }
+  if(gnt){
+    gnt.innerHTML='<thead><tr><th>Location</th><th>Price (₹/q)</th><th>Trend</th><th>Change</th></tr></thead><tbody>'+
+      Object.entries(DEMO.groundnutPrices).map(([loc,d])=>`
+        <tr><td>${loc}</td><td><strong>₹${d.price.toLocaleString()}</strong></td>
+        <td><span class="trend-badge ${trendClass(d.trend)}">${trendArrow(d.trend)} ${d.trend}</span></td>
+        <td class="${trendClass(d.trend)}">${d.change>0?'+':''}₹${d.change}</td></tr>`).join('')+'</tbody>';
+  }
+}
+
+function renderChart(){
+  const svg=document.getElementById('price-chart');
+  if(!svg) return;
+  const crop=document.getElementById('chart-crop')?.value||'cotton';
+  const basePrice=crop==='cotton'?7250:6500;
+  const data=DEMO.generateHistory(basePrice,30);
+  const W=700,H=200,PAD={top:20,right:20,bottom:30,left:60};
+  const prices=data.map(d=>d.price);
+  const minP=Math.min(...prices)*0.998;
+  const maxP=Math.max(...prices)*1.002;
+  const xScale=(i)=>PAD.left+(i/(data.length-1))*(W-PAD.left-PAD.right);
+  const yScale=(p)=>H-PAD.bottom-((p-minP)/(maxP-minP))*(H-PAD.top-PAD.bottom);
+  const pts=data.map((d,i)=>`${xScale(i)},${yScale(d.price)}`).join(' ');
+  const areaPath=`M${xScale(0)},${yScale(data[0].price)} `+
+    data.slice(1).map((d,i)=>`L${xScale(i+1)},${yScale(d.price)}`).join(' ')+
+    ` L${xScale(data.length-1)},${H-PAD.bottom} L${xScale(0)},${H-PAD.bottom} Z`;
+  // Y axis labels
+  const yLabels=[minP,minP+(maxP-minP)*0.5,maxP].map(p=>
+    `<text class="chart-label" x="${PAD.left-8}" y="${yScale(p)+4}" text-anchor="end">₹${Math.round(p).toLocaleString()}</text>`
+  ).join('');
+  // X labels (every 5 days)
+  const xLabels=data.filter((_,i)=>i%5===0||i===data.length-1).map((d,_,arr)=>{
+    const idx=data.indexOf(d);
+    return `<text class="chart-label" x="${xScale(idx)}" y="${H-PAD.bottom+16}" text-anchor="middle">${d.date}</text>`;
+  }).join('');
+  // Forecast (7 days)
+  const lastX=xScale(data.length-1); const lastY=yScale(data[data.length-1].price);
+  const fc=crop==='cotton'?DEMO.cottonForecast:DEMO.groundnutForecast;
+  const forecastMid=(fc['7day'].low+fc['7day'].high)/2;
+  const fcX=lastX+(W-PAD.left-PAD.right)*0.2;
+  const fcY=yScale(Math.min(forecastMid,maxP*1.001));
+  svg.innerHTML=`
+    <defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${crop==='cotton'?'#22c55e':'#eab308'}" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="${crop==='cotton'?'#22c55e':'#eab308'}" stop-opacity="0"/>
+    </linearGradient></defs>
+    <line class="chart-axis" x1="${PAD.left}" y1="${PAD.top}" x2="${PAD.left}" y2="${H-PAD.bottom}"/>
+    <line class="chart-axis" x1="${PAD.left}" y1="${H-PAD.bottom}" x2="${W-PAD.right}" y2="${H-PAD.bottom}"/>
+    ${yLabels}${xLabels}
+    <path class="chart-area" d="${areaPath}"/>
+    <polyline class="chart-line" style="stroke:${crop==='cotton'?'#22c55e':'#eab308'}" points="${pts}"/>
+    <line class="chart-forecast" x1="${lastX}" y1="${lastY}" x2="${fcX}" y2="${fcY}"/>
+    <text class="chart-label" x="${fcX+4}" y="${fcY-4}" fill="var(--blue)" font-size="11">Forecast ↗</text>
+    <circle cx="${lastX}" cy="${lastY}" r="4" fill="${crop==='cotton'?'#22c55e':'#eab308'}"/>
+  `;
+}
+
+// ─── Buyers Page ──────────────────────────────────────────────
+function loadBuyers(){
+  const search=(document.getElementById('buyer-search')?.value||'').toLowerCase();
+  const cropF=document.getElementById('buyer-crop')?.value||'';
+  const typeF=document.getElementById('buyer-type')?.value||'';
+  const sortF=document.getElementById('buyer-sort')?.value||'price';
+  let buyers=DEMO.buyers.filter(b=>{
+    if(cropF&&!b.crop.includes(cropF)) return false;
+    if(typeF&&b.type!==typeF) return false;
+    if(search&&!b.name.toLowerCase().includes(search)&&!b.location.toLowerCase().includes(search)) return false;
+    return true;
+  });
+  if(sortF==='price') buyers.sort((a,b)=>(b.priceCotton||b.priceGn||0)-(a.priceCotton||a.priceGn||0));
+  else if(sortF==='distance') buyers.sort((a,b)=>a.distance-b.distance);
+  else if(sortF==='rating') buyers.sort((a,b)=>b.rating-a.rating);
+  else if(sortF==='payment') buyers.sort((a,b)=>a.paymentDays-b.paymentDays);
+  const grid=document.getElementById('buyers-grid');
+  if(!grid) return;
+  if(buyers.length===0){
+    grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text3)">No buyers found matching your criteria.</div>';
+    return;
+  }
+  grid.innerHTML=buyers.map(b=>{
+    const price=b.priceCotton||b.priceGn;
+    const priceLabel=b.crop.includes('cotton')&&b.priceCotton?`₹${b.priceCotton.toLocaleString()}/q`:b.priceGn?`₹${b.priceGn.toLocaleString()}/q`:'—';
+    const stars='⭐'.repeat(Math.round(b.rating));
+    return `<div class="buyer-card">
+      <div style="display:flex;align-items:start;justify-content:space-between;margin-bottom:6px">
+        <div>
+          <div class="buyer-name">${escHtml(b.name)} ${b.verified?'✅':''}</div>
+          <div class="buyer-type">${escHtml(b.type)}</div>
+        </div>
+        <div style="font-size:12px;color:var(--text3)">${stars}</div>
+      </div>
+      <div class="buyer-price">${priceLabel}</div>
+      <div class="buyer-meta">
+        <span class="buyer-tag">📍 ${escHtml(b.location)}</span>
+        <span class="buyer-tag">🛣 ${b.distance}km</span>
+        <span class="buyer-tag">⏱ ${b.paymentDays===0?'Same day':b.paymentDays+'d payment'}</span>
+        <span class="buyer-tag">📦 ${b.minQty}–${b.maxQty}q</span>
+        <span class="buyer-tag">🌱 ${b.crop.join(', ')}</span>
+      </div>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:10px">${escHtml(b.notes)}</div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:8px">Quality: ${escHtml(b.quality_required||b.quality||'')}</div>
+      <div class="buyer-actions">
+        <button class="btn btn-primary btn-sm" onclick="chatWithBuyer('${b.id}')">💬 Ask AI About</button>
+        <button class="btn btn-outline btn-sm" onclick="showToast('🔵 Demo mode — Contact details not real')">📞 Contact</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function chatWithBuyer(buyerId){
+  const b=DEMO.buyers.find(x=>x.id===buyerId);
+  if(!b) return;
+  const price=b.priceCotton||b.priceGn;
+  const prompt=`Tell me more about ${b.name} (${b.type}) in ${b.location}. They offer ₹${price}/quintal. Is this a good deal? What should I know before selling to them?`;
+  sendQuickPrompt(prompt);
+  showPage('chat');
+}
+
+// ─── Forecast Page ────────────────────────────────────────────
+function loadForecast(){
+  const crop=document.getElementById('forecast-crop')?.value||'cotton';
+  const fc=crop==='cotton'?DEMO.cottonForecast:DEMO.groundnutForecast;
+  const currentPrice=crop==='cotton'?7250:6500;
+  const content=document.getElementById('forecast-content');
+  if(!content) return;
+  const confBadge=(c)=>{
+    if(c==='medium') return '<span class="confidence-badge confidence-medium">Medium Confidence</span>';
+    if(c==='high') return '<span class="confidence-badge confidence-high">High Confidence</span>';
+    return '<span class="confidence-badge confidence-low">Low Confidence</span>';
+  };
+  content.innerHTML=`
+    <div class="cards-grid cards-grid-3" style="margin-bottom:20px">
+      <div class="forecast-card">
+        <div class="forecast-period">Current Price</div>
+        <div class="forecast-range">₹${currentPrice.toLocaleString()}/q</div>
+        <div class="forecast-trend" style="color:var(--text3)">Today's reference price — Rajkot (Demo)</div>
+      </div>
+      <div class="forecast-card">
+        <div class="forecast-period">7-Day Forecast ${confBadge(fc['7day'].confidence)}</div>
+        <div class="forecast-range">₹${fc['7day'].low.toLocaleString()}–₹${fc['7day'].high.toLocaleString()}/q</div>
+        <div class="forecast-trend" style="color:var(--accent)">↗ ${fc['7day'].trend}</div>
+      </div>
+      <div class="forecast-card">
+        <div class="forecast-period">14-Day Forecast ${confBadge(fc['14day'].confidence)}</div>
+        <div class="forecast-range">₹${fc['14day'].low.toLocaleString()}–₹${fc['14day'].high.toLocaleString()}/q</div>
+        <div class="forecast-trend" style="color:var(--blue)">↗ ${fc['14day'].trend}</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">📋 Market Factors Influencing Forecast</span></div>
+      <ul style="padding-left:20px">
+        ${fc.factors.map(f=>`<li style="margin-bottom:8px;font-size:14px;color:var(--text2)">${escHtml(f)}</li>`).join('')}
+      </ul>
+    </div>
+    <div class="card" style="margin-top:16px;background:var(--yellow-dim);border-color:var(--yellow)">
+      <div style="font-size:13px;color:var(--yellow)">
+        ⚠️ <strong>Important Disclaimer:</strong> These are AI-generated estimates based on demo data and general market patterns.
+        Actual prices depend on many factors including local arrivals, export demand, government policy, and weather.
+        <strong>Never make large financial decisions based solely on AI forecasts.</strong>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="card-header"><span class="card-title">💬 Ask AI for Detailed Forecast Analysis</span></div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:12px">Get a detailed explanation of price forecast factors from KisanMitra AI.</p>
+      <button class="btn btn-outline" onclick="askAboutForecast()">💬 Discuss Forecast in Chat</button>
+    </div>`;
+}
+
+function askAboutForecast(){
+  const crop=document.getElementById('forecast-crop')?.value||'cotton';
+  sendQuickPrompt(`Explain the price forecast for ${crop} in the next 2 weeks. What factors are driving the price trend and what should I do?`);
+  showPage('chat');
+}
+
+// ─── Storage Advisor ──────────────────────────────────────────
+function calcStorage(){
+  const crop=document.getElementById('stor-crop')?.value||'cotton';
+  const qty=parseFloat(document.getElementById('stor-qty')?.value)||25;
+  const price=parseFloat(document.getElementById('stor-price')?.value)||7250;
+  const months=parseInt(document.getElementById('stor-duration')?.value)||1;
+  const urgency=document.getElementById('stor-urgency')?.value||'low';
+  const storage=crop==='cotton'?{cost:45,loss:0.5,maxMo:4}:{cost:55,loss:1.2,maxMo:3};
+  const fc=crop==='cotton'?DEMO.cottonForecast:DEMO.groundnutForecast;
+  const totalStorageCost=qty*storage.cost*months;
+  const qualityLossPct=storage.loss*months/100;
+  const qualityLossValue=qty*price*qualityLossPct;
+  const forecastMid=(fc['7day'].low+fc['7day'].high)/2;
+  const potentialGain=(forecastMid-price)*qty;
+  const netBenefit=potentialGain-totalStorageCost-qualityLossValue;
+  const currentValue=qty*price;
+  let rec, recClass, recIcon;
+  if(urgency==='high'||netBenefit<0){
+    rec='SELL NOW'; recClass='sell'; recIcon='✅';
+  } else if(netBenefit>5000&&fc['7day'].trend!=='falling'){
+    rec='STORE & WAIT'; recClass='store'; recIcon='⏳';
+  } else {
+    rec='PARTIAL SELL'; recClass='partial'; recIcon='🔄';
+  }
+  const result=document.getElementById('storage-result');
+  const details=document.getElementById('storage-details');
+  if(!result||!details) return;
+  result.children[0]?.remove();
+  const recDiv=document.createElement('div');
+  recDiv.className=`recommendation-card ${recClass}`;
+  const recColor=recClass==='sell'?'var(--accent)':recClass==='store'?'var(--blue)':'var(--yellow)';
+  recDiv.innerHTML=`<div class="rec-icon">${recIcon}</div>
+    <div class="rec-title" style="color:${recColor}">${rec}</div>
+    <div class="rec-sub">${rec==='PARTIAL SELL'?'Consider selling 50% now and storing the rest':'AI-based recommendation — not guaranteed'}
+    <br/><small style="color:var(--text3)">🟡 AI Estimate</small></div>`;
+  result.insertBefore(recDiv,details);
+  details.innerHTML=`
+    <div class="calc-row"><span class="calc-label">Current Value (Sell Now)</span><span class="calc-value positive">₹${currentValue.toLocaleString()}</span></div>
+    <div class="calc-row"><span class="calc-label">Storage Cost (${months}mo)</span><span class="calc-value negative">-₹${Math.round(totalStorageCost).toLocaleString()}</span></div>
+    <div class="calc-row"><span class="calc-label">Quality Loss Risk</span><span class="calc-value negative">-₹${Math.round(qualityLossValue).toLocaleString()}</span></div>
+    <div class="calc-row"><span class="calc-label">Potential Price Gain (AI Est.)</span><span class="calc-value ${potentialGain>=0?'positive':'negative'}">${potentialGain>=0?'+':''}₹${Math.round(potentialGain).toLocaleString()}</span></div>
+    <div class="calc-total"><span class="label">Net Benefit of Waiting</span><span class="value ${netBenefit>=0?'':'negative'}">${netBenefit>=0?'+':''}₹${Math.round(netBenefit).toLocaleString()}</span></div>
+    <div style="margin-top:12px;font-size:12px;color:var(--text3)">
+      Storage risk factors for ${crop}: moisture damage, quality deterioration, pest risk.<br/>
+      Max recommended storage: ${storage.maxMo} months.
+    </div>`;
+}
+
+function askAboutStorage(){
+  const crop=document.getElementById('stor-crop')?.value||'cotton';
+  const qty=document.getElementById('stor-qty')?.value||'25';
+  const price=document.getElementById('stor-price')?.value||'7250';
+  sendQuickPrompt(`I have ${qty} quintal ${crop} at ₹${price}/quintal. Should I sell now or store for a month? Analyze the market and give me a detailed recommendation.`);
+  showPage('chat');
+}
+
+// ─── Quality Grading ──────────────────────────────────────────
+function handleQualityImage(e){
+  const file=e.target.files[0];
+  if(!file) return;
+  STATE.uploadedQualityImageFile=file;
+  const preview=document.getElementById('image-preview');
+  const img=document.getElementById('preview-img');
+  const reader=new FileReader();
+  reader.onload=(ev)=>{
+    img.src=ev.target.result;
+    preview.style.display='block';
+  };
+  reader.readAsDataURL(file);
+  // Update upload zone
+  const zone=document.getElementById('upload-zone');
+  if(zone) zone.querySelector('.upload-title').textContent=file.name;
+}
+
+function analyzeQuality(){
+  const crop=document.getElementById('quality-crop')?.value||'cotton';
+  const fileName=STATE.uploadedQualityImageFile?.name||'uploaded image';
+  const prompt=`I uploaded an image of my ${crop} crop (${fileName}). Please provide a detailed quality assessment. What grade might this be? What quality factors should I check? What could affect the price I receive?`;
+  sendQuickPrompt(prompt);
+  showPage('chat');
+}
+
+function analyzeQualityText(){
+  const crop=document.getElementById('quality-crop')?.value||'cotton';
+  const desc=document.getElementById('quality-description')?.value?.trim();
+  if(!desc){ showToast('Please describe your crop first'); return; }
+  const prompt=`I have ${crop} with these characteristics: ${desc}. Please assess the likely quality grade, any potential issues, and how this might affect the price I can get at the mandi.`;
+  sendQuickPrompt(prompt);
+  showPage('chat');
+}
+
+// ─── Income Calculator ────────────────────────────────────────
+function calcIncome(){
+  const crop=document.getElementById('inc-crop')?.value||'cotton';
+  const qty=parseFloat(document.getElementById('inc-qty')?.value)||25;
+  const price=parseFloat(document.getElementById('inc-price')?.value)||7250;
+  const transport=parseFloat(document.getElementById('inc-transport')?.value)||2000;
+  const storage=parseFloat(document.getElementById('inc-storage')?.value)||0;
+  const other=parseFloat(document.getElementById('inc-other')?.value)||500;
+  const gross=qty*price;
+  const commission=Math.round(gross*0.015);
+  const totalExp=transport+storage+commission+other;
+  const net=gross-totalExp;
+  const result=document.getElementById('income-result');
+  if(result){
+    result.innerHTML=`
+      <div class="calc-row"><span class="calc-label">Gross Revenue (${qty}q × ₹${price})</span><span class="calc-value positive">₹${Math.round(gross).toLocaleString()}</span></div>
+      <div class="calc-row"><span class="calc-label">Transportation</span><span class="calc-value negative">-₹${Math.round(transport).toLocaleString()}</span></div>
+      <div class="calc-row"><span class="calc-label">Mandi Commission (1.5%)</span><span class="calc-value negative">-₹${commission.toLocaleString()}</span></div>
+      <div class="calc-row"><span class="calc-label">Storage Cost</span><span class="calc-value negative">-₹${Math.round(storage).toLocaleString()}</span></div>
+      <div class="calc-row"><span class="calc-label">Other Expenses</span><span class="calc-value negative">-₹${Math.round(other).toLocaleString()}</span></div>
+      <div class="calc-total"><span class="label">Net Estimated Income</span><span class="value">₹${Math.round(net).toLocaleString()}</span></div>
+      <div style="margin-top:10px;font-size:11px;color:var(--text3)">🟡 AI Estimate — Actual income depends on market conditions at time of sale.</div>`;
+  }
+  renderScenarioComparison(crop,qty,price,transport,other);
+}
+
+function renderScenarioComparison(crop,qty,price,transport,other){
+  const fc=crop==='cotton'?DEMO.cottonForecast:DEMO.groundnutForecast;
+  const forecast7Mid=(fc['7day'].low+fc['7day'].high)/2;
+  const storageCostPerMo=crop==='cotton'?45:55;
+  const storageCost=qty*storageCostPerMo;
+  const commission=(p)=>Math.round(qty*p*0.015);
+  const net=(p,exp)=>Math.round(qty*p-transport-commission(p)-exp-other);
+  const scenarios=[
+    {label:'Sell Today (Mandi)',price,extra:0,color:'var(--accent)'},
+    {label:'Sell in 7 Days (AI Est.)',price:Math.round(forecast7Mid),extra:storageCost,color:'var(--blue)'},
+    {label:'Direct Buyer (Demo)',price:Math.round(price*1.02),extra:transport,color:'var(--yellow)'},
+  ];
+  const sc=document.getElementById('scenario-comparison');
+  if(!sc) return;
+  sc.innerHTML=scenarios.map(s=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--text)">${escHtml(s.label)}</div>
+        <div style="font-size:12px;color:var(--text3)">@ ₹${s.price.toLocaleString()}/q</div>
+      </div>
+      <div style="font-size:18px;font-weight:700;color:${s.color}">₹${net(s.price,s.extra).toLocaleString()}</div>
+    </div>`).join('');
+}
+
+function askAboutIncome(){
+  const crop=document.getElementById('inc-crop')?.value||'cotton';
+  const qty=document.getElementById('inc-qty')?.value||'25';
+  const price=document.getElementById('inc-price')?.value||'7250';
+  sendQuickPrompt(`I have ${qty} quintal ${crop} at current price ₹${price}/quintal. Calculate my expected net income after all expenses and compare selling today vs waiting vs direct buyer.`);
+  showPage('chat');
+}
+
+// ─── Profile ──────────────────────────────────────────────────
+function applyProfile(){
+  const p=STATE.profile;
+  ['prof-name','prof-village','prof-district','prof-state'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.value=p[id.replace('prof-','').replace('-','')] || p.name||p.village||p.district||p.state||'';
+  });
+  setInputVal('prof-name',p.name);
+  setInputVal('prof-village',p.village);
+  setInputVal('prof-district',p.district);
+  setInputVal('prof-state',p.state);
+  setInputVal('prof-cotton-acres',p.cottonAcres);
+  setInputVal('prof-gn-acres',p.gnAcres);
+  setInputVal('prof-cotton-qty',p.cottonQty);
+  setInputVal('prof-gn-qty',p.gnQty);
+  setInputVal('prof-radius',p.radius);
+  const langEl=document.getElementById('prof-lang');
+  if(langEl) langEl.value=p.lang||'gu';
+  updateSidebarProfile();
+}
+
+function setInputVal(id,val){
+  const el=document.getElementById(id);
+  if(el&&val!==undefined) el.value=val;
+}
+
+function saveProfile(){
+  STATE.profile.name=document.getElementById('prof-name')?.value||STATE.profile.name;
+  STATE.profile.village=document.getElementById('prof-village')?.value||STATE.profile.village;
+  STATE.profile.district=document.getElementById('prof-district')?.value||STATE.profile.district;
+  STATE.profile.state=document.getElementById('prof-state')?.value||STATE.profile.state;
+  STATE.profile.lang=document.getElementById('prof-lang')?.value||STATE.profile.lang;
+  STATE.profile.cottonAcres=parseFloat(document.getElementById('prof-cotton-acres')?.value)||0;
+  STATE.profile.gnAcres=parseFloat(document.getElementById('prof-gn-acres')?.value)||0;
+  STATE.profile.cottonQty=parseFloat(document.getElementById('prof-cotton-qty')?.value)||0;
+  STATE.profile.gnQty=parseFloat(document.getElementById('prof-gn-qty')?.value)||0;
+  STATE.profile.radius=parseFloat(document.getElementById('prof-radius')?.value)||50;
+  updateSidebarProfile();
+  saveToStorage();
+}
+
+function updateSidebarProfile(){
+  const p=STATE.profile;
+  const nameEl=document.getElementById('sidebar-name');
+  const locEl=document.getElementById('sidebar-loc');
+  const avEl=document.getElementById('sidebar-avatar');
+  const avLgEl=document.getElementById('profile-avatar-lg');
+  if(nameEl) nameEl.textContent=p.name||'Farmer';
+  if(locEl) locEl.textContent=`${p.district||''}${p.state?', '+p.state:''}`;
+  const initial=(p.name||'F').charAt(0).toUpperCase();
+  if(avEl) avEl.textContent=initial;
+  if(avLgEl) avLgEl.textContent=initial;
+}
+
+function toggleCropCheck(crop){
+  const el=document.getElementById('crop-check-'+crop);
+  if(!el) return;
+  const idx=STATE.profile.crops.indexOf(crop);
+  if(idx>=0){ STATE.profile.crops.splice(idx,1); el.classList.remove('checked'); }
+  else{ STATE.profile.crops.push(crop); el.classList.add('checked'); }
+  saveToStorage();
+}
+
+// ─── Settings ─────────────────────────────────────────────────
+function applySettings(){
+  setInputVal('settings-api-url',STATE.settings.apiUrl||'http://localhost:5000');
+}
+function showSettings(){
+  document.getElementById('settings-modal').classList.add('open');
+}
+function closeSettings(){
+  document.getElementById('settings-modal').classList.remove('open');
+}
+function saveSettings(){
+  STATE.settings.apiUrl=document.getElementById('settings-api-url')?.value||'http://localhost:5000';
+  saveToStorage();
+  closeSettings();
+  showToast('Settings saved! ✅');
+}
+
+// ─── Toast ────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ─── Keyboard Shortcuts ───────────────────────────────────────
+document.addEventListener('keydown',(e)=>{
+  if(e.key==='Escape'){
+    closeSettings();
+    if(window.innerWidth<=768){ document.getElementById('sidebar').classList.remove('mobile-open'); document.getElementById('sidebar-overlay').style.display='none'; }
+  }
+  // Ctrl+/ or Cmd+/ — focus chat input
+  if((e.ctrlKey||e.metaKey)&&e.key==='/'){
+    e.preventDefault();
+    showPage('chat');
+    document.getElementById('chat-textarea').focus();
+  }
+});
+
+// ─── Chat input textarea — enable send on any input ───────────
+document.addEventListener('DOMContentLoaded',()=>{
+  const ta=document.getElementById('chat-textarea');
+  if(ta){
+    ta.addEventListener('input',updateSendBtn);
+    ta.addEventListener('keydown',handleInputKey);
+  }
+});
+</script>
+
+</body>
+</html>
